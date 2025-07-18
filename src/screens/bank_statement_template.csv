@@ -1,0 +1,6 @@
+Date,Description,Amount,Type,Balance,Category,Reference
+2025-07-01,ATM Withdrawal,-500,Debit,1500,ATM Withdrawal,TXN12345
+2025-07-02,Salary Credit,2500,Credit,4000,Income,TXN12346
+2025-07-03,Online Shopping - Amazon,-750,Debit,3250,Shopping,TXN12347
+2025-07-04,Interest Credit,10.5,Credit,3260.5,Interest,TXN12348
+2025-07-05,Utility Bill Payment - Electricity,-1200,Debit,2060.5,Utilities,TXN12349
