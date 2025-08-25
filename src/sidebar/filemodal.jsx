@@ -22,10 +22,10 @@ import {
     Save,
     Loader2,
 } from "lucide-react"
-import { BaseUrl } from "../interceptor/baseUrl"
+import { BaseUrl } from "../interceptor/baseUrl.js"
 import { toast } from "react-toastify"
 import axios from "axios"
-import { getStorageValue } from "../interceptor/local"
+import { getStorageValue } from "../interceptor/local.js"
 
 export const FilesModal = ({ files = [], open, onClose, applicationIdnew }) => {
     const [fileActions, setFileActions] = useState({})

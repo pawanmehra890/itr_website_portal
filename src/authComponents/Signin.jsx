@@ -4,10 +4,10 @@ import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { ClipLoader } from "react-spinners";
-import { BaseUrl } from "../interceptor/baseUrl";
+import { BaseUrl } from "../interceptor/baseUrl.js";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
-import { setStorageValue } from "../interceptor/local";
+import { setStorageValue } from "../interceptor/local.js";
 
 
 const SignIn = () => {

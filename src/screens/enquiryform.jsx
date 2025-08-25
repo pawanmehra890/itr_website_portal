@@ -12,8 +12,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
-import { BaseUrl } from "../interceptor/baseUrl"
-import { getStorageValue } from "../interceptor/local"
+import { BaseUrl } from "../interceptor/baseUrl.js"
+import { getStorageValue } from "../interceptor/local.js"
 import { useNavigate } from "react-router-dom"
 
 export const EnquiryForm = () => {

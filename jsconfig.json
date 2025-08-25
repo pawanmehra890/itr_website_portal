@@ -9,7 +9,7 @@
     }
   ],
   "compilerOptions": {
-    "baseUrl": ".",
+    "baseUrl": "../../Downloads/Archive",
     "paths": {
       "@/*": ["./src/*"]
     }

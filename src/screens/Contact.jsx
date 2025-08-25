@@ -1,5 +1,5 @@
 import React from 'react';
-import { EnquiryForm } from './enquiryform';
+import { EnquiryForm } from './enquiryform.jsx';
 import {
   MapPin,
   Phone,

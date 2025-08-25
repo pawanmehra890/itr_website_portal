@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { ClipLoader } from "react-spinners";
-import { BaseUrl } from "../interceptor/baseUrl";
+import { BaseUrl } from "../interceptor/baseUrl.js";
 
 const ResetPassword = () => {
     const location = useLocation();

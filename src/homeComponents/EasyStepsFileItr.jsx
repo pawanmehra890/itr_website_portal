@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { FileText, UserPlus, CheckSquare, BarChart2, FileCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Link, useNavigate } from "react-router-dom"
-import { getStorageValue, handleAuthenticatedNavigation } from "../interceptor/local"
+import { getStorageValue, handleAuthenticatedNavigation } from "../interceptor/local.js"
 
 export default function HowItWorks() {
   const token = getStorageValue('accessToken')
@@ -24,7 +24,7 @@ export default function HowItWorks() {
     },
     {
       id: 3,
-      title: " Pay Online Payment",
+      title: " Online Payment",
       description: "Details auto extracted from IT dept for ITR filing",
       icon: <FileText className="h-12 w-12 text-[#0284C7]" />,
     },

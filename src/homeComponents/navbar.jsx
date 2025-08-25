@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { motion, useAnimate, useScroll, useTransform } from "framer-motion"
 import { ChevronDown, LogOut, Menu, Settings, User, User2, X } from 'lucide-react'
+import { useLocation } from "react-router-dom"
 
 
 import {
@@ -16,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Link, useNavigate } from "react-router-dom"
-import { getStorageValue } from "../interceptor/local"
+import { getStorageValue } from "../interceptor/local.js"
 
 export default function Header() {
 
@@ -24,7 +25,7 @@ export default function Header() {
   const name = getStorageValue('name')
   console.log(name)
 
-
+  const location = useLocation()
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
 
@@ -92,17 +93,55 @@ export default function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex md:items-center md:gap-4">
             <nav className="flex items-center space-x-1">
-              <Link to="/" className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Home</Link>
-              <Link to="/about" className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">About Us</Link>
-              <Link to="/gallery" className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Gallery</Link>
-              <Link to="/contact" className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Contact Us</Link>
+              <Link
+                to="/"
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Home
+              </Link>
+              <Link
+                to="/about"
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/about" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                About Us
+              </Link>
+              <Link
+                to="/gallery"
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/gallery" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Gallery
+              </Link>
+              <Link
+                to="/contact"
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/contact" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Contact Us
+              </Link>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Link to='/service'>
-                    <Button variant="ghost" className="px-3 py-2 text-sm font-medium hover:bg-gray-100">
+                  <Link to='/service' className="">
+                    <button
+                      variant="ghost"
+                      className={cn(
+                        "rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                        location.pathname === "/service" ? "bg-[#0F766E] text-white" : ""
+                      )}
+                    >
                       Services
-                    </Button>
+                    </button>
                   </Link>
                 </DropdownMenuTrigger>
 
@@ -190,15 +229,50 @@ export default function Header() {
             transition={{ duration: 0.3 }}
           >
             <div className="space-y-1 px-4 py-3">
-              <Link to="/" className="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Home</Link>
-              <Link to="/about" className="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">About Us</Link>
-              <Link to="/gallery" className="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Gallery</Link>
-              <Link to="/contact" className="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300">Contact Us</Link>
+              <Link
+                to="/"
+                className={cn(
+                  "block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Home
+              </Link>
+              <Link
+                to="/about"
+                className={cn(
+                  "block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/about" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                About Us
+              </Link>
+              <Link
+                to="/gallery"
+                className={cn(
+                  "block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/gallery" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Gallery
+              </Link>
+              <Link
+                to="/contact"
+                className={cn(
+                  "block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-100 hover:scale-105 transition-all duration-300",
+                  location.pathname === "/contact" ? "bg-[#0F766E] text-white" : ""
+                )}
+              >
+                Contact Us
+              </Link>
 
               {/* Mobile Services */}
               <div className="py-2">
 
-                <div className="block px-3 py-2 text-base font-medium">
+                <div className={cn(
+                  "block px-3 py-2 text-base font-medium",
+                  location.pathname === "/service" ? "bg-[#0F766E] text-white rounded-md" : ""
+                )}>
                   <Link to='/service'>
                     Services
                   </Link>

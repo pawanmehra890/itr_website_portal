@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { FileText, Users, Award, Clock, Shield, CheckCircle, Star, ChevronRight, ArrowRight } from "lucide-react"
-import TestimonialSlider from "../homeComponents/testinomial"
+import { FileText, Users, Award, Clock, Shield, CheckCircle, Star, ChevronRight, ArrowRight, Heart, Target, Lightbulb, User, Lock, MessageCircle } from "lucide-react"
+import TestimonialSlider from "../homeComponents/testinomial.jsx"
 import { Link, Links } from "react-router-dom"
 
 const AboutUsPage = () => {
@@ -157,10 +157,10 @@ const AboutUsPage = () => {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Your Trusted Partner in IT Filing Solutions
+              Your Trusted Partner in ITR Filing Solutions
             </h1>
             <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-10">
-              We simplify complex IT documentation and compliance processes so you can focus on what matters most -
+              We simplify complex ITR documentation and compliance processes so you can focus on what matters most -
               growing your business.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
@@ -274,7 +274,85 @@ const AboutUsPage = () => {
           </div>
         </div>
       </section>
+      <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div className="px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+            <div className="text-sm text-purple-600 font-semibold uppercase tracking-wide">How We Work</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gray-900">Our Core Values</h2>
+            <p className="max-w-[800px] text-gray-600 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              They define how we operate, support our users, and build trust. These six values are embedded in every decision, product, and service we offer.
+            </p>
+          </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Customer First */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <Heart className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Customer First, Always</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                ✅ We prioritize your needs at every step. Whether it's tax filing or expert advice, we're here to simplify your financial journey and deliver peace of mind.
+              </p>
+            </div>
+
+            {/* Accuracy */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <Target className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Accurate Filing </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                🔒 Precision drives our process. From form detection to final submission, every document and detail is reviewed with utmost care.
+              </p>
+            </div>
+
+            {/* Simplify Complex */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <Lightbulb className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Simplify the Complex</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                🧠 We take the confusion out of tax and compliance. Clear steps, smart automation, and user-friendly tools make your tasks easy and understandable.
+              </p>
+            </div>
+
+            {/* People & Technology */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <User className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Powered by People & Technology</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                🤝 Our team of CAs, consultants, and tech experts work together to provide the perfect blend of human insight and digital speed.
+              </p>
+            </div>
+
+            {/* Reliable */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <MessageCircle className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Reliable. Responsive. Responsible.</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                🔄 We don't just offer services — we build relationships. Count on us for timely updates, expert help, and ongoing support.
+              </p>
+            </div>
+
+            {/* Trust & Transparency */}
+            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="p-4 rounded-full bg-purple-100">
+                <Lock className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900">Built on Trust and Transparency</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                🔐 Your data is safe with us. We operate with full transparency, secure systems, and a commitment to ethical practices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       {/* Section 4: Our Team */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">

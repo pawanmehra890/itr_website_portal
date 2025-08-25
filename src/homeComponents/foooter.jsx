@@ -2,7 +2,7 @@ import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, Clock } from "luci
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import axios from "axios";
-import { BaseUrl } from "../interceptor/baseUrl";
+import { BaseUrl } from "../interceptor/baseUrl.js";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { scroller } from "react-scroll";
@@ -74,7 +74,7 @@ export default function Footer() {
               Professional tax filing services to help you maximize your returns and minimize your stress.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-[#0284C7]">
+              <a href="https://www.facebook.com/share/1DPK2CF6Zm/?mibextid=wwXIfr" target="blank" className="text-gray-400 hover:text-[#0284C7]">
                 <Facebook className="h-5 w-5" />
                 <span className="sr-only">Facebook</span>
               </a>
@@ -86,7 +86,7 @@ export default function Footer() {
                 <Instagram className="h-5 w-5" />
                 <span className="sr-only">Instagram</span>
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#0284C7]">
+              <a href="https://www.linkedin.com/in/tax-file-india-a5078036a" target="blank" className="text-gray-400 hover:text-[#0284C7]">
                 <Linkedin className="h-5 w-5" />
                 <span className="sr-only">LinkedIn</span>
               </a>

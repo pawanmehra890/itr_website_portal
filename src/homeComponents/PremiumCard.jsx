@@ -12,8 +12,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { Link, NavLink, useNavigate } from "react-router-dom"
 import { Element } from "react-scroll"
-import { BaseUrl } from "../interceptor/baseUrl"
-import { getStorageValue } from "../interceptor/local"
+import { BaseUrl } from "../interceptor/baseUrl.js"
+import { getStorageValue } from "../interceptor/local.js"
 import axios from "axios"
 import { toast } from "react-toastify"
 
@@ -24,12 +24,12 @@ export default function PlansSection() {
   const [loadingApplications, setLoadingApplications] = useState(false)
   const [dynamicPlans, setDynamicPlans] = useState([])
   const [loadingPlans, setLoadingPlans] = useState(true)
-  console.log(dynamicPlans, 'dynamicPlans')
 
-  // Fetch plan pricing data for each ITR type
   const fetchPlanPricing = async () => {
     try {
       setLoadingPlans(true);
+      const itrTypesLabel = ['Salary+House Property+Other Source(ITR1)', 'Salary+HouseProperty+Capital Gain+Other Source(ITR2)', 'Salary+HouseProperty+ForeignCapital+OtherSource(ITR2)', 'Salary+HouseProperty+CapitalGain(Indian_Foreign)+OtherSource(ITR2)'];
+
       const itrTypes = ['Salary_House Property_Other Source(ITR1)', 'Salary_HouseProperty_Capital Gain_Other Source(ITR2)', 'Salary_HouseProperty_ForeignCapital_OtherSource(ITR2)', 'Salary_HouseProperty_CapitalGain(Indian_Foreign)_OtherSource(ITR2)', 'ITR3', 'ITR4'];
       const planPromises = itrTypes.map(async (itrType) => {
         try {
@@ -275,6 +275,7 @@ export default function PlansSection() {
         "Deduction",
       ],
     },
+
     // {
     //   id: "itr3",
     //   category: "ITR 3",
@@ -534,7 +535,7 @@ export default function PlansSection() {
                 </div>
                 <div className="flex-1 text-center md:text-left">
                   <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-[#0284C7] to-cyan-500 bg-clip-text text-transparent">
-                    Customize Plan Available at Rs. 299 onwards for every Tax payer.
+                    Customized Plan Available at Rs. 299 onwards for every Tax payer.
                   </h3>
 
                   <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
@@ -582,7 +583,6 @@ export default function PlansSection() {
             </div>
           </motion.div>
 
-          {/* Modal for more information */}
           {selectedPlan && (
             <Dialog open={!!selectedPlan} onOpenChange={() => setSelectedPlan(null)}>
               <DialogContent className="sm:max-w-[500px]">
@@ -590,7 +590,7 @@ export default function PlansSection() {
                   <DialogTitle className="flex items-center gap-2">
                     {selectedPlan.icon}
                     <span className="leading-[28px]">
-                      {selectedPlan.category}: {selectedPlan.title}
+                      {selectedPlan.label}: {selectedPlan.title}
                     </span>
                   </DialogTitle>
                   <DialogDescription>{selectedPlan.description}</DialogDescription>
@@ -669,7 +669,7 @@ export default function PlansSection() {
                   </div>
 
                   {/* Show all available plans from API */}
-                  {selectedPlan.planData && selectedPlan.planData.length > 0 && (
+                  {/* {selectedPlan.planData && selectedPlan.planData.length > 0 && (
                     <div className="bg-blue-50 p-4 rounded-lg">
                       <h4 className="text-sm font-semibold mb-2 text-blue-700">All Available Plans:</h4>
                       <div className="grid grid-cols-2 gap-2">
@@ -695,7 +695,7 @@ export default function PlansSection() {
                         })}
                       </div>
                     </div>
-                  )}
+                  )} */}
 
                   {selectedPlan.customerType && (
                     <div className="bg-gray-50 p-3 rounded-lg">
@@ -781,7 +781,7 @@ function PlanCard({ plan, onMoreInfo, variants, key }) {
             </div>
           </div>
 
-          <CardDescription className="">{plan.label}</CardDescription>
+          <CardDescription className="text-[#0284C7] font-bold text-sm">{plan.label}</CardDescription>
 
         </CardHeader>
         <CardContent className="flex-1">

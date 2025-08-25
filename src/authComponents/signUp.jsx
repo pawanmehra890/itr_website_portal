@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ClipLoader } from "react-spinners";
 import { toast } from "react-toastify";
-import { BaseUrl } from "../interceptor/baseUrl";
+import { BaseUrl } from "../interceptor/baseUrl.js";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
