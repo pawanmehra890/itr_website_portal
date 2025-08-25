@@ -25,7 +25,7 @@ const faqs = [
     {
         question: "5. What is the deadline to file ITR for this year?",
         answer:
-            "The deadline for individuals is usually 31st July of the assessment year. However, deadlines may vary based on updates from the Income Tax Department.",
+            "For Financial Year 2024–25 (Assessment Year 2025–26), the deadline to file Income Tax Return (ITR) for individuals not requiring audit is 31st July 2025. However, deadlines may be extended by the Income Tax Department, so it's advisable to check for the latest updates.",
     },
     {
         question: "6. Can I file ITR if I missed the deadline?",

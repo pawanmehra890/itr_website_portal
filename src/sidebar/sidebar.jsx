@@ -32,7 +32,7 @@ import {
   User2,
   Info
 } from 'lucide-react';
-import { EnquiryForm } from '../screens/enquiryform';
+import { EnquiryForm } from '../screens/enquiryform.jsx';
 import { Link, useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -52,13 +52,13 @@ import {
   EyeOff,
   MoreHorizontal,
 } from "lucide-react"
-import { BaseUrl } from '../interceptor/baseUrl';
+import { BaseUrl } from '../interceptor/baseUrl.js';
 
 import { toast } from 'react-toastify';
-import { getStorageValue, setStorageValue } from '../interceptor/local';
+import { getStorageValue, setStorageValue } from '../interceptor/local.js';
 import axios from 'axios';
-import { FilesModal } from './filemodal';
-import UploadFileModal from './UploadFileModal';
+import { FilesModal } from './filemodal.jsx';
+import UploadFileModal from './UploadFileModal.jsx';
 
 const ProfileTab = React.memo(({
   profile,
@@ -115,75 +115,68 @@ const ProfileTab = React.memo(({
           }
         `}
       </style>
-      <div className="max-w-6xl mx-auto p-6">
+      <div className="max-w-6xl mx-auto p-4 sm:p-6">
         {/* Header Section */}
-        <div className="text-center mb-12">
-          <div className='flex  justify-center items-center '>
-            <div className="inline-flex items-center justify-center rounded-full mb-4">
-              <img src="/logo1.png" alt="logo" className="w-[125px]" />
-            </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
-              ITR Filing Made Simple
-            </h1>
-          </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Choose your preferred method to file your Income Tax Return quickly and securely
-          </p>
-        </div>
+
 
         {/* Main ITR Filing Section */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8 border border-gray-100">
+        <div className="bg-white rounded-2xl shadow-xl  sm:p-2 mb-4 sm:mb-4 border border-gray-100">
           {/* Automatic Section */}
-          <div className="mb-12">
-            <div className="flex items-center mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mr-4">
-                <Sparkle className="w-6 h-6 text-white" />
+          <div className="">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center mb-2 sm:mb-2 gap-3 sm:gap-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center sm:mr-4">
+                <Sparkle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-800">Automatic Detection</h2>
-                <p className="text-gray-600">AI-powered ITR selection for hassle-free filing</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-800">Automatic Detection</h2>
+                <p className="text-gray-600 text-sm sm:text-base"> ITR selection for hassle-free filing</p>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
-
-              <div className="flex-1">
-                <h3 className="font-semibold text-gray-800 mb-2">Smart ITR Detection</h3>
-                <p className="text-gray-600 mb-4">
-                  Our intelligent system analyzes your income sources and automatically selects the right ITR form for
-                  you.
-                </p>
-                <div className="flex items-center space-x-4 text-sm text-gray-600 mb-4">
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-1" />
-                    <span>99% Accuracy</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Clock className="w-4 h-4 text-green-500 mr-1" />
-                    <span>Save 80% Time</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Shield className="w-4 h-4 text-green-500 mr-1" />
-                    <span>Secure Process</span>
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-2 sm:p-2 border border-green-200">
+              <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-6">
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-800 mb-2 text-[20px]">Smart ITR Detection</h3>
+                  <p className="text-gray-600 mb-4 text-[14px] ">
+                    Our intelligent system analyzes your income sources and automatically selects the right ITR form for
+                    you.
+                  </p>
+                  <p className='text-gray-600 mb-4 text-sm sm:text-base font-bold'>
+                    Looking to file ITR-3 or ITR-4?<br />
+                    Click 'Proceed Automatically' to get started with our filing service.
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600 mb-4">
+                    <div className="flex items-center">
+                      <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 mr-1" />
+                      <span>99% Accuracy</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 mr-1" />
+                      <span>Save 80% Time</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 mr-1" />
+                      <span>Secure Process</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="ml-6">
-                <button
-                  onClick={() => handleNavigate("itrsteps", "itrsteps")}
-                  className="group relative shimmer-button-green text-white px-8 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                  <span className="relative z-10">Proceed Automatically</span>
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform relative z-10" />
-                </button>
+                <div className="w-full lg:w-auto">
+                  <button
+                    onClick={() => handleNavigate("itrsteps", "itrsteps")}
+                    className="group relative shimmer-button-green text-white px-6 sm:px-8 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center overflow-hidden w-full lg:w-auto text-sm sm:text-base"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    <span className="relative z-10">Proceed Automatically</span>
+                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform relative z-10" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Manual Section */}
-        <div className="mb-12">
+        <div className="mb-12  shadow-sm rounded-sm p-2">
           <div className="flex items-center mb-6">
             <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center mr-4">
               <Calculator className="w-6 h-6 text-white" />
@@ -197,15 +190,14 @@ const ProfileTab = React.memo(({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {LinkFile.map((item, index) => (
               <div key={index} className="group">
-                <div className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 border border-blue-200 hover:border-blue-300 transition-all duration-300 hover:shadow-lg cursor-pointer transform hover:-translate-y-1">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-bold text-gray-800 text-sm">{item.name}</h3>
-                    <ArrowRight className="w-5 h-5 text-blue-500 group-hover:translate-x-1 transition-transform" />
+                <div className="bg-gradient-to-r from-green-50 to-emerald-50  rounded-xl p-3 border border-green-200 transition-all duration-300 hover:shadow-lg cursor-pointer transform hover:-translate-y-1">
+                  <div className="flex items-center justify-center mb-3">
+                    <h3 className="font-bold text-gray-800 text-lg text-center">{item.name}</h3>
                   </div>
                   <p className="text-gray-600  mb-4">{item.description}</p>
-                  <button onClick={() => handlenavigateatio(item?.Link)} className="group relative w-full bg-white text-sm hover:bg-blue-50 text-blue-600 border border-blue-200 hover:border-blue-300 px-4 py-2 rounded-lg font-medium transition-all duration-300 overflow-hidden">
+                  <button onClick={() => handlenavigateatio(item?.Link)} className="group relative shimmer-button-green text-white px-6 sm:px-8 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center overflow-hidden w-full lg:w-auto text-sm sm:text-base mx-auto cursor-pointer">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-100 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                    <span className="relative z-10">{item.name}</span>
+                    <span className="relative z-10 text-[12px]">{item.label}</span>
                   </button>
                 </div>
               </div>
@@ -220,7 +212,7 @@ const ProfileTab = React.memo(({
               <FileText className="w-6 h-6 text-white" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">ITR-U</h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-600 mb-4 text-[14px]">
               File your updated tax return with ITR-U for corrections and amendments.
             </p>
             <button
@@ -237,7 +229,7 @@ const ProfileTab = React.memo(({
               <User2Icon className="w-6 h-6 text-white" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Expert Consultancy</h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-600 mb-4 text-[14px]">
               Get personalized advice and recommendations from certified tax experts.
             </p>
             <button
@@ -254,7 +246,7 @@ const ProfileTab = React.memo(({
               <Settings className="w-6 h-6 text-white" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Other Services</h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-600 mb-4 text-[14px]">
               Explore additional tax services including GST filing and business registration.
             </p>
             <button
@@ -582,27 +574,334 @@ const DraftsTab = ({ applications, loadingApplications }) => {
   const [showFilesModal, setShowFilesModal] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [selectedApplicationId, setSelectedApplicationId] = useState(null);
-  const accessToken = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJmdWxsTmFtZSI6IlBvb2phIEdhdXRhbSIsInN1YiI6InByYWNoaWdhdXRhbTIyNTZAZ21haWwuY29tIiwiaWF0IjoxNzUxNjAxMjIzLCJleHAiOjE3NTQxOTMyMjN9.3-rQQlcWtjgsyc-t4zecnw_T_hvjJk5XzgWkgyVF0RA";
+  const [selectedApplication, setSelectedApplication] = useState(null);
+  const accessToken = getStorageValue('accessToken');
 
   const [applicationIdnew, setapplicationId] = useState()
 
+  // Document structure based on ITR types
+  const defaultDocuments = {
+    itr1: {
+      categories: [
+        "Income from Salary",
+        "Income from House Property",
+        "Capital Gain of 1.25 Lacs",
+        "Other Source Income",
+        "Agriculture Income",
+        "Deduction"
+      ],
+      documents: {
+        "Income from Salary": ["Form 16", "Salary Slips"],
+        "Income from House Property": [
+          "Rent Agreement (if let-out)",
+          "Rent Receipts",
+          "Home Loan Interest Certificate",
+          "Municipal Tax Receipts"
+        ],
+        "Capital Gain of 1.25 Lacs": ["Capital Gain Report from broker/MF", "Profit and Loss Statement"],
+        "Other Source Income": [
+          "Bank Interest Certificates (Savings, FD)",
+          "Dividend Statements (Mutual Fund, Equity)",
+          "Pension slip if applicable"
+        ],
+        "Agriculture Income": ["Land Ownership Proof", "Sale Receipts of produce or crops (if available)"],
+        "Deduction": [
+          "80C: LIC Premium Receipts, PPF, ELSS, NSC, Tuition Fee Receipts, Home Loan Principal Certificate",
+          "80D: Health Insurance Premium Receipts",
+          "80G: Donation Receipts with 80G Certificate",
+          "80TTA: Savings Bank Interest Statement",
+          "80CCD(1B): NPS Contribution Proof"
+        ]
+      }
+    },
+    itr2: {
+      categories: [
+        "Director or Partner",
+        "Unlisted equity Shares",
+        "Income from Salary",
+        "House Property",
+        "Foreign Capital Gain or Foreign Assets",
+        "Indian Capital Gain",
+        "Other Source Income",
+        "Agriculture Income",
+        "Deduction"
+      ],
+      documents: {
+        "Director or Partner": [
+          "Director Identification Number (DIN)",
+          "Company Name & PAN",
+          "Partnership Deed",
+          "Profit/Loss Sharing Ratio",
+          "Capital A/c Statement (from firm)"
+        ],
+        "Unlisted equity Shares": [
+          "Shareholding Register or Company Allotment Letter",
+          "Purchase/Sale Agreement",
+          "Valuation Report (if applicable)"
+        ],
+        "Income from Salary": ["Form 16", "Salary Slips"],
+        "House Property": [
+          "Rent Agreement (if rented)",
+          "Rental Receipts",
+          "Municipal Tax Receipts",
+          "Home Loan Interest Certificate"
+        ],
+        "Foreign Capital Gain or Foreign Assets": [
+          "Sale Agreement of foreign assets",
+          "Bank Advice / Wire Transfer Proof",
+          "Foreign Broker Notes",
+          "Form 67 (for DTAA)",
+          "Foreign Tax Return or Tax Paid Certificate",
+          "Schedule FA Details (asset type, country, income)"
+        ],
+        "Indian Capital Gain": [
+          "Capital Gain Report from broker/MF",
+          "Profit and Loss Statement",
+          "For Property - Sale and Purchase deed of Property"
+        ],
+        "Other Source Income": [
+          "Bank Interest Certificates (FD, Savings)",
+          "Dividend Statement",
+          "Pension Receipts",
+          "Gift Deed (if received)",
+          "Family Pension Proof"
+        ],
+        "Agriculture Income": [
+          "Land Ownership Documents",
+          "Crop Sale Receipts",
+          "Krishi Mandi Bills",
+          "Location & size of land"
+        ],
+        "Deduction": [
+          "80C: LIC Premiums, PPF, ELSS, NSC, Tuition Fees, etc.",
+          "80D: Health Insurance Receipt",
+          "80G: Donation Receipts with 80G Certificate",
+          "80E: Education Loan Interest Certificate",
+          "80CCD/NPS, 80TTA, etc.: Relevant statements and receipts"
+        ]
+      }
+    },
+    itr3: {
+      categories: [
+        "Director or Partner",
+        "Unlisted equity Shares",
+        "Income from Salary",
+        "House Property",
+        "Foreign Capital Gain or Foreign Assets",
+        "Indian Capital Gain",
+        "Professional Income",
+        "Business Income",
+        "Intraday Trading",
+        "Futures and Option Trading",
+        "Other Source Income",
+        "Agriculture Income",
+        "Deduction"
+      ],
+      documents: {
+        "Director or Partner": [
+          "Director Identification Number (DIN)",
+          "Company Name & PAN",
+          "Board Resolution (if applicable)"
+        ],
+        "Unlisted equity Shares": [
+          "Shareholding Register or Statement",
+          "Purchase/Sale Agreement",
+          "Valuation Report (if applicable)"
+        ],
+        "Income from Salary": [
+          "Form 16",
+          "Salary Slips",
+          "Employment Contract (if applicable)",
+          "26AS Statement"
+        ],
+        "House Property": [
+          "Rent Agreement",
+          "Rent Receipts",
+          "Interest Certificate on Home Loan",
+          "Municipal Tax Receipts"
+        ],
+        "Foreign Capital Gain or Foreign Assets": [
+          "Sale Agreement of foreign assets",
+          "Broker Contract Notes",
+          "Bank Advice",
+          "Form 67",
+          "Foreign Tax Return"
+        ],
+        "Indian Capital Gain": [
+          "Purchase & Sale Deeds",
+          "Demat Statement",
+          "Broker Contract Notes",
+          "Capital Gain Statement"
+        ],
+        "Professional Income": [
+          "Invoices Raised",
+          "Bank Statements",
+          "Expense Proofs",
+          "26AS",
+          "Books of Account (if audited)"
+        ],
+        "Business Income": [
+          "Profit & Loss Statement",
+          "Balance Sheet",
+          "Bank Statements",
+          "Purchase/Sale Invoices",
+          "GST Returns (if applicable)"
+        ],
+        "Intraday Trading": [
+          "Brokerage Statements",
+          "Contract Notes",
+          "Demat Account Statement",
+          "Profit/Loss Statement"
+        ],
+        "Futures and Option Trading": [
+          "Brokerage Statements",
+          "Contract Notes",
+          "Demat Account Statement",
+          "Derivative Trading Report"
+        ],
+        "Other Source Income": [
+          "Interest Certificates",
+          "Dividend Statements",
+          "Pension Documents (if applicable)"
+        ],
+        "Agriculture Income": [
+          "Land Ownership Proof",
+          "Crop Sale Receipts",
+          "Expense Records"
+        ],
+        "Deduction": [
+          "Investment Proofs (LIC, PPF, etc.)",
+          "Medical Insurance Premium Receipts",
+          "Education Loan Interest Certificate",
+          "Donation Receipts with 80G Certificate"
+        ]
+      }
+    },
+    itr4: {
+      categories: [
+        "Salary",
+        "Income from House Property",
+        "Capital Gain upto 1.25 Lacs",
+        "Presumptive Income 44AD/44AE/44ADA",
+        "44AD: Business Income",
+        "44AE: Transporters",
+        "44ADA: Professional Income",
+        "Other Source Income",
+        "Agriculture Income",
+        "Deductions (Chapter VI-A)"
+      ],
+      documents: {
+        "Salary": [
+          "Form 16",
+          "Salary Slips",
+          "Employment Contract (optional)",
+          "Form 26AS for TDS verification"
+        ],
+        "Income from House Property": [
+          "Rent Agreement (if let out)",
+          "Rent Receipts",
+          "Municipal Tax Receipts",
+          "Interest Certificate on Home Loan"
+        ],
+        "Capital Gain upto 1.25 Lacs": [
+          "Capital Gain Report from broker/MF",
+          "Profit and Loss Statement",
+          "Purchase/Sale Documents"
+        ],
+        "Presumptive Income 44AD/44AE/44ADA": [
+          "Sales Register or Turnover Summary",
+          "Bank Statements",
+          "Invoices (optional)",
+          "GST Returns (if registered)",
+          "Declaration opting for presumptive scheme"
+        ],
+        "44AD: Business Income": [
+          "Sales Register or Turnover Summary",
+          "Bank Statements",
+          "Invoices (optional)",
+          "GST Returns (if registered)"
+        ],
+        "44AE: Transporters": [
+          "RC Book copy",
+          "Number of vehicles owned",
+          "Proof of ownership",
+          "Trip Sheets/Log Books (optional)"
+        ],
+        "44ADA: Professional Income": [
+          "Invoices raised",
+          "Payment receipts or bank credits",
+          "26AS for TDS",
+          "Declaration under 44ADA"
+        ],
+        "Other Source Income": [
+          "Bank Statements",
+          "Interest Certificates (Savings A/c, FD, etc.)",
+          "Dividend Statement",
+          "Pension Receipts (if applicable)"
+        ],
+        "Agriculture Income": [
+          "Land Ownership Proof",
+          "Crop Sale Receipts (if available)",
+          "Expense Records"
+        ],
+        "Deduction": [
+          "Section 80C: LIC Premiums, ELSS, PPF, NSC, Tuition Fee Receipts, etc.",
+          "Section 80D: Health Insurance Premium Receipts",
+          "Section 80G: Donation Receipts with 80G Certificate",
+          "Section 80TTA: Bank Interest Statement",
+          "Section 80E, 80CCD, etc.: Education Loan Interest Certificate, NPS Statement"
+        ]
+      }
+    }
+  };
+
+  // Function to get ITR type from detectedITRForm
+  const getITRType = (detectedITRForm) => {
+    if (!detectedITRForm) return 'itr1';
+
+    const itrType = detectedITRForm.toLowerCase();
+    if (itrType.includes('itr1')) return 'itr1';
+    if (itrType.includes('itr2')) return 'itr2';
+    if (itrType.includes('itr3')) return 'itr3';
+    if (itrType.includes('itr4')) return 'itr4';
+
+    return 'itr1'; // default
+  };
+
+  // Function to get documents for specific ITR type
+  const getDocumentsForITR = (detectedITRForm) => {
+    const itrType = getITRType(detectedITRForm);
+    return defaultDocuments[itrType] || defaultDocuments.itr1;
+  };
+
   const handleViewFiles = async (applicationId) => {
     try {
+      if (!accessToken) {
+        toast.error("Authentication required. Please login again.");
+        return;
+      }
       const res = await axios.get(`${BaseUrl}api/v1/application-files/getAllFilesByApplicationId/${applicationId}`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+
+      console.log(res.data, 'res.data res.data ')
       setFiles(res.data || []);
       setapplicationId(applicationId)
       setShowFilesModal(true);
     } catch (err) {
       console.log(err, 'err')
-      toast.error('Failed to fetch files');
+      if (err.response?.status === 401) {
+        toast.error('Authentication failed. Please login again.');
+      } else {
+        toast.error('Failed to fetch files');
+      }
       setFiles([]);
     }
   };
 
-  const handleUploadFile = (applicationId) => {
-    setSelectedApplicationId(applicationId);
+  const handleUploadFile = (application) => {
+    setSelectedApplicationId(application.appId);
+    setSelectedApplication(application);
     setShowUploadModal(true);
   };
   console.log(files, 'files')
@@ -619,6 +918,8 @@ const DraftsTab = ({ applications, loadingApplications }) => {
         isOpen={showUploadModal}
         onClose={() => setShowUploadModal(false)}
         applicationId={selectedApplicationId}
+        selectedApplication={selectedApplication}
+        documentsForITR={selectedApplication ? getDocumentsForITR(selectedApplication.detectedITRForm) : null}
       />
       <div className="bg-white rounded-lg shadow-md overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200">
@@ -673,7 +974,7 @@ const DraftsTab = ({ applications, loadingApplications }) => {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                      {app.applicationFiles?.length || 0} files
+                      {app?.totalApplicationFilesCount || 0} files
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <div className="flex items-center space-x-2">
@@ -686,7 +987,7 @@ const DraftsTab = ({ applications, loadingApplications }) => {
                         </button>
                         <button
                           className="text-green-600 hover:text-green-800 p-1 hover:bg-green-50 rounded"
-                          onClick={() => handleUploadFile(app.appId)}
+                          onClick={() => handleUploadFile(app)}
                           title="Upload File"
                         >
                           <Upload size={16} />
@@ -733,9 +1034,17 @@ const Wallet = ({ showBalance, setShowBalance, transactions, profile }) => {
           }
         }
       );
+      console.log(response, 'responseresponse')
 
-      console.log('Wallet balance response:', response.data);
-      setWalletBalance(response.data?.data || 0);
+      // Ensure walletBalance is a number
+      const balance = response.data?.data;
+      if (typeof balance === 'number') {
+        setWalletBalance(balance);
+      } else if (typeof balance === 'string') {
+        setWalletBalance(parseFloat(balance) || 0);
+      } else {
+        setWalletBalance(0);
+      }
     } catch (error) {
       console.error('Failed to fetch wallet balance:', error);
       toast.error("Failed to load wallet balance");
@@ -802,6 +1111,7 @@ const Wallet = ({ showBalance, setShowBalance, transactions, profile }) => {
                 <Loader2 className="h-4 w-4 animate-spin text-blue-100" />
               )}
             </div>
+
             <div className="text-3xl font-bold mb-2">
               {loadingBalance ? (
                 <div className="flex items-center">
@@ -809,7 +1119,7 @@ const Wallet = ({ showBalance, setShowBalance, transactions, profile }) => {
                   Loading...
                 </div>
               ) : (
-                `₹${walletBalance.toFixed(2)}`
+                `₹${(Number(walletBalance) || 0).toFixed(2)}`
               )}
             </div>
             <div className="text-blue-100 text-sm flex items-center gap-2">
@@ -1014,19 +1324,27 @@ const TaxFileDashboard = () => {
   const LinkFile = [
     {
       Link: 'Salary_House Property_Other Source(ITR1)',
-      name: "Salary House Property Other Source(ITR1)"
+      label: "1.Salary 2.House Property 3.Other Source(ITR1)",
+      name: "ITR1"
+
     },
     {
       Link: 'Salary_HouseProperty_Capital Gain_Other Source(ITR2)',
-      name: "Salary HouseProperty Capital Gain Other Source(ITR2)"
+      label: "1.Salary 2.HouseProperty 3.Capital Gain 4.Other Source(ITR2)",
+      name: "ITR2"
+
     },
     {
       Link: 'Salary_HouseProperty_ForeignCapital_OtherSource(ITR2)',
-      name: "Salary HouseProperty ForeignCapital OtherSource(ITR2)"
+      label: "1.Salary 2.HouseProperty 3.ForeignCapital 4.OtherSource(ITR2)",
+      name: "ITR2"
+
     },
     {
       Link: 'Salary_HouseProperty_CapitalGain(Indian_Foreign)_OtherSource(ITR2)',
-      name: "Salary HouseProperty CapitalGain(Indian Foreign) OtherSource(ITR2)"
+      label: "1.Salary 2.HouseProperty 3.CapitalGain(Indian Foreign) 4.OtherSource(ITR2)",
+      name: "ITR2"
+
     }
   ]
   const id = localStorage.getItem('userId')
@@ -1092,16 +1410,62 @@ const TaxFileDashboard = () => {
     fetchApplications(); // Fetch applications when component mounts
     fetchDocuments(); // Fetch documents when component mounts
   }, []);
-  const handleYearSelection = () => {
+  const handleYearSelection = async () => {
     if (selectedYear) {
-      localStorage.setItem('selectedYear', selectedYear)
-      navigate('/itrsteps', {
-        state: {
-          year: selectedYear,
-          type: "itrsteps"
+      try {
+        // For testing: Use static 1 rupee amount
+        const finalAmount = 1; // Static 1 rupee for testing
+
+        // Call create-order API before navigation
+        const accessToken = getStorageValue('accessToken');
+        if (!accessToken) {
+          toast.error("User not authenticated.");
+          return;
         }
-      });
-      setShowYearPopup(false);
+
+        const orderResponse = await axios.post(
+          `${BaseUrl}api/razorpay/create-order`,
+          {
+            amount: finalAmount
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/json'
+            }
+          }
+        );
+
+        if (!orderResponse) {
+          toast.error("Failed to create payment order");
+          return;
+        }
+
+        const orderId = orderResponse.data?.orderId;
+        console.log('Order created for year selection:', orderId);
+
+        if (!orderId) {
+          toast.error("Invalid order ID received");
+          return;
+        }
+
+        // Store order ID and selected year in localStorage
+        localStorage.setItem('sidebarOrderId', orderId);
+        localStorage.setItem('selectedYear', selectedYear);
+
+        // Navigate to ITR steps
+        navigate('/itrsteps', {
+          state: {
+            year: selectedYear,
+            type: "itrsteps"
+          }
+        });
+        setShowYearPopup(false);
+
+      } catch (error) {
+        console.error("Order creation error in year selection:", error);
+        toast.error("Failed to create order. Please try again.");
+      }
     }
   };
 
@@ -1306,19 +1670,119 @@ const TaxFileDashboard = () => {
   //     state: { type: theme }
   //   });
   // };
-  const handlenavigateatio = (key) => {
-    navigate(`/DirectItr/${key}`)
+  const handlenavigateatio = async (key) => {
+    try {
+      // For testing: Use static 1 rupee amount
+      const finalAmount = 1; // Static 1 rupee for testing
+
+      // Call create-order API before navigation
+      const accessToken = getStorageValue('accessToken');
+      if (!accessToken) {
+        toast.error("User not authenticated.");
+        return;
+      }
+
+      const orderResponse = await axios.post(
+        `${BaseUrl}api/razorpay/create-order`,
+        {
+          amount: finalAmount
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      if (!orderResponse) {
+        toast.error("Failed to create payment order");
+        return;
+      }
+
+      const orderId = orderResponse.data?.orderId;
+      console.log('Order created for sidebar navigation:', orderId);
+
+      if (!orderId) {
+        toast.error("Invalid order ID received");
+        return;
+      }
+
+      // Store order ID in localStorage for use in DirectItr component
+      localStorage.setItem('sidebarOrderId', orderId);
+
+      // Navigate to DirectItr with the key
+      navigate(`/DirectItr/${key}`);
+
+    } catch (error) {
+      console.error("Order creation error in sidebar:", error);
+      toast.error("Failed to create order. Please try again.");
+    }
   }
-  const handleNavigate = (path, theme) => {
+  const handleNavigate = async (path, theme) => {
     if (theme === 'itru') {
       setShowYearPopup(true);
       // Don't navigate here yet - wait for year selection
       return;
     }
 
-    navigate(`/${path}`, {
-      state: { type: theme }
-    });
+    // For ITR steps, create order before navigation
+    if (path === 'itrsteps' && theme === 'itrsteps') {
+      try {
+        // For testing: Use static 1 rupee amount
+        const finalAmount = 1; // Static 1 rupee for testing
+
+        // Call create-order API before navigation
+        const accessToken = getStorageValue('accessToken');
+        if (!accessToken) {
+          toast.error("User not authenticated.");
+          return;
+        }
+
+        const orderResponse = await axios.post(
+          `${BaseUrl}api/razorpay/create-order`,
+          {
+            amount: finalAmount
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/json'
+            }
+          }
+        );
+
+        if (!orderResponse) {
+          toast.error("Failed to create payment order");
+          return;
+        }
+
+        const orderId = orderResponse.data?.orderId;
+        console.log('Order created for automatic navigation:', orderId);
+
+        if (!orderId) {
+          toast.error("Invalid order ID received");
+          return;
+        }
+
+        // Store order ID in localStorage for use in ITR steps component
+        localStorage.setItem('sidebarOrderId', orderId);
+
+        // Navigate to ITR steps
+        navigate(`/${path}`, {
+          state: { type: theme }
+        });
+
+      } catch (error) {
+        console.error("Order creation error in handleNavigate:", error);
+        toast.error("Failed to create order. Please try again.");
+      }
+    } else {
+      // For other paths, navigate normally
+      navigate(`/${path}`, {
+        state: { type: theme }
+      });
+    }
   };
 
   const Sidebar = () => (

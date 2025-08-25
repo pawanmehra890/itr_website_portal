@@ -18,29 +18,29 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { ProcessCompleteCard } from "./excelFileupload"
-import { EnquiryFormStep } from "./enquiryFormSteps"
-import { BaseUrl } from "../interceptor/baseUrl"
+import { ProcessCompleteCard } from "./excelFileupload.jsx"
+import { EnquiryFormStep } from "./enquiryFormSteps.jsx"
+import { BaseUrl } from "../interceptor/baseUrl.js"
 import { toast } from "react-toastify"
 import axios from "axios"
-import { getStorageValue } from "../interceptor/local"
-import { useRazorpayPayment } from "../hooks/useRazorpayPayment"
-import { EnquiryForm } from "./enquiryform"
+import { getStorageValue } from "../interceptor/local.js"
+import { useRazorpayPayment } from "../hooks/useRazorpayPayment.js"
+import { EnquiryForm } from "./enquiryform.jsx"
 export default function ITRWizard() {
   const location = useLocation()
-
-
   const navigate = useNavigate()
-
   const [planData, setItrPlanData] = useState()
   const [userData, setUserData] = useState()
-
   const [fileName, setFileName] = useState('')
   const [currentStep, setCurrentStep] = useState(1)
   const [stepHistory, setStepHistory] = useState([1]) // Track actual navigation path
   const { type } = location.state || {};
 
-  console.log(type, 'tneweenwype')
+  console.log(planData, 'tneweenwype')
+
+  // Reset form on component mount - moved to after formData declaration
+  // Monitor customizeOptions changes - moved to after formData declaration
+
   useEffect(() => {
 
 
@@ -158,6 +158,18 @@ export default function ITRWizard() {
     uploadedDocuments: [],
   })
 
+  // Reset form on component mount
+  useEffect(() => {
+    // Don't call resetForm here as it might cause issues during initialization
+    // Instead, just ensure we start with clean state
+    console.log('Component mounted, formData initialized');
+  }, []);
+
+  // Monitor customizeOptions changes
+  useEffect(() => {
+    console.log('Customize options changed:', formData.customizeOptions);
+  }, [formData.customizeOptions]);
+
   const customizeOptionsPrices = {
     "Smart Consulatancy": 199,
     "Smart Consultancy": 199, // for NRI customers
@@ -184,15 +196,91 @@ export default function ITRWizard() {
     "Agriculture Income": 0,
     "Deduction": 200,
     "Deductions": 200,
-    "NRI Customer": 500, // NRI customer base price
+    "NRI Customer": 1000, // NRI customer base price
   };
 
   const calculateCustomizePrice = (options) => {
-    return options.reduce(
+    const total = options.reduce(
       (total, option) => total + (customizeOptionsPrices[option] || 0),
       0
     );
+    console.log('Calculating customize price:', { options, total, prices: options.map(opt => customizeOptionsPrices[opt]) });
+    return total;
   };
+
+  const resetToStep1 = () => {
+    console.log('Before reset - customizeOptions:', formData.customizeOptions);
+    setFormData(prev => ({
+      ...prev,
+      paymentPlan: "",
+      customizeOptions: [],
+      totalPrice: 0,
+      planId: "",
+      discount: "",
+      couponCode: "",
+      couponDiscount: 0,
+      isCouponApplied: false,
+      showCouponInput: false,
+      couponId: null,
+      useWallet: false,
+      walletAmount: 0,
+      showWalletInput: false,
+      selectedDocs: [], // Also reset selected documents
+    }));
+    console.log('Reset to step 1 - all values cleared');
+  }
+
+  const clearCustomizeStep = () => {
+    console.log('Clearing customize step completely');
+    setFormData(prev => ({
+      ...prev,
+      customizeOptions: [],
+      totalPrice: 0,
+      discount: 0,
+      planId: null,
+    }));
+  }
+
+  const resetForm = () => {
+    setFormData({
+      selectedDocs: [],
+      serviceType: "",
+      customerType: "",
+      residencyStatus: "",
+      incomeTypes: "",
+      isSalaryAmount: "",
+      hasRentalIncome: "",
+      capitalGains: "",
+      isDirector: "",
+      hasAgriIncome: "",
+      agriAmount: "",
+      tdsDeducted: "",
+      businessConditions: [],
+      itrType: "",
+      paymentPlan: "",
+      customizeOptions: [],
+      totalPrice: 0,
+      planId: "",
+      discount: "",
+      couponCode: "",
+      couponDiscount: 0,
+      isCouponApplied: false,
+      showCouponInput: false,
+      couponId: null,
+      walletBalance: 0,
+      useWallet: false,
+      walletAmount: 0,
+      showWalletInput: false,
+      enquiryData: {
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      },
+      uploadedDocuments: [],
+    });
+    setCurrentStep(1);
+  }
 
 
   const itrPlans = {
@@ -677,6 +765,13 @@ export default function ITRWizard() {
       return navigate('/TaxFileDashboard')
     }
 
+    // Reset form data when going back from customize step (step 14)
+    if (currentStep === 14) {
+      console.log('Going back from customize step, resetting all values');
+      resetToStep1();
+      clearCustomizeStep();
+    }
+
     if (stepHistory.length > 1) {
       const newHistory = [...stepHistory]
 
@@ -733,7 +828,6 @@ export default function ITRWizard() {
         return "itr2"
       }
     }
-
     if (residencyStatus === "resident") {
       if (customerType === "salary") {
         if (Number.parseInt(isSalaryAmount) <= 5000000) {
@@ -846,17 +940,37 @@ export default function ITRWizard() {
           toast.error("User not authenticated.");
           return;
         }
+        const isConsultancy = type == "consultancy"
 
-        const response = await axios.get(
-          `${BaseUrl}api/v1/plan-pricing/getPlanListByPlanName?planName=${formData.itrType.toUpperCase()}`,
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`
+        const response =
+
+          await axios.get(
+            `${BaseUrl}api/v1/plan-pricing/getPlanListByPlanName?planName=${isConsultancy ? "consultancy" : formData.itrType.toUpperCase()}`,
+            {
+              headers: {
+                Authorization: `Bearer ${accessToken}`
+              }
             }
-          }
-        );
+          );
         setItrPlanData(response?.data?.data)
 
+        // If it's consultancy, automatically select the first plan (0th item) and set discount
+        if (isConsultancy && response?.data?.data && response.data.data.length > 0) {
+          const firstPlan = response.data.data[0]; // 0th item from the list
+          updateFormData("paymentPlan", firstPlan.planId);
+          updateFormData("totalPrice", firstPlan.price);
+          updateFormData("planId", firstPlan.planId);
+
+          // Calculate discount amount from percentage
+          const discountPercentage = firstPlan.discount || 0;
+          const discountAmount = (firstPlan.price * discountPercentage) / 100;
+          updateFormData("discount", discountAmount);
+
+          console.log("Auto-selected consultancy plan (0th item):", firstPlan);
+          console.log("Set totalPrice:", firstPlan.price);
+          console.log("Set discount percentage:", discountPercentage);
+          console.log("Calculated discount amount:", discountAmount);
+        }
 
         console.log('User data:', response.data);
         // You can now set this data in state or context
@@ -867,7 +981,7 @@ export default function ITRWizard() {
     };
 
     getPlanByITR();
-  }, [formData.itrType.toUpperCase()]);
+  }, [formData.itrType.toUpperCase(), type]);
 
   const userId = localStorage.getItem('userId')
   const validateFields = () => {
@@ -886,6 +1000,9 @@ export default function ITRWizard() {
 
 
   const handleSubmitConsultancy = () => {
+    // Set the consultancy amount in formData
+    const consultancyAmount = 300;
+    updateFormData("totalPrice", consultancyAmount);
 
     initiatePayment(
       formData,
@@ -898,7 +1015,7 @@ export default function ITRWizard() {
           }
 
           const now = new Date().toISOString();
-          const staticAmount = 1.0;
+          const staticAmount = 300;
 
           // Step 1: Call purchasePlan API to get paymentId
           const finalAmount = staticAmount; // assuming no discount
@@ -982,13 +1099,31 @@ export default function ITRWizard() {
   };
 
   const handlePlanSelect = (selectedPlan) => {
+    console.log('Plan selection changed to:', selectedPlan);
+
+    // Reset all fields when plan changes
+    updateFormData("couponCode", "");
+    updateFormData("couponDiscount", 0);
+    updateFormData("isCouponApplied", false);
+    updateFormData("couponId", null);
+    updateFormData("showCouponInput", false);
+
+    // Reset wallet fields
+    updateFormData("useWallet", false);
+    updateFormData("walletAmount", 0);
+    updateFormData("showWalletInput", false);
+
+    // Reset customize options when switching plans
+    updateFormData("customizeOptions", []);
+    console.log('Customize options reset to empty array');
+
     updateFormData("paymentPlan", selectedPlan)
     console.log(selectedPlan, 'selectedPlan')
 
     if (selectedPlan !== "customize") {
       // Find selected plan from backend list (e.g. Standard or Premium)
       const matchedPlan = planData?.find(
-        (p) => p.planType.toLowerCase() === selectedPlan.toLowerCase()
+        (p) => p.planId === selectedPlan
       )
       console.log(matchedPlan, 'matchedPlan')
       if (matchedPlan) {
@@ -1006,6 +1141,8 @@ export default function ITRWizard() {
     } else {
       // For customize, set totalPrice to 0 by default
       updateFormData("totalPrice", 0)
+      updateFormData("discount", 0);
+      updateFormData("planId", null);
     }
   }
 
@@ -1291,6 +1428,15 @@ export default function ITRWizard() {
           discountAmount = result.data.discountValue;
         }
 
+        // Check if applying this coupon would make the final amount negative
+        const currentFinalAmount = calculateFinalAmount();
+        const newFinalAmount = currentFinalAmount - discountAmount;
+
+        if (newFinalAmount < 0) {
+          toast.error("Coupon not applicable: Final amount would be negative");
+          return;
+        }
+
         updateFormData("couponDiscount", discountAmount);
         updateFormData("isCouponApplied", true);
         updateFormData("couponId", result.data.couponId);
@@ -1336,7 +1482,7 @@ export default function ITRWizard() {
       }
 
       updateFormData("walletAmount", walletAmount);
-      toast.success(`Wallet amount applied: ₹${walletAmount.toFixed(2)}`);
+      toast.success(`Wallet amount applied: ₹${(Number(walletAmount) || 0).toFixed(2)}`);
     } else {
       updateFormData("walletAmount", 0);
       toast.success("Wallet amount removed");
@@ -1389,7 +1535,7 @@ export default function ITRWizard() {
         );
 
         if (walletResponse.data?.success) {
-          toast.success(`Wallet debited: ₹${formData.walletAmount.toFixed(2)}`);
+          toast.success(`Wallet debited: ₹${(Number(formData.walletAmount) || 0).toFixed(2)}`);
         } else {
           toast.error("Failed to debit wallet. Please try again.");
           return;
@@ -1415,7 +1561,7 @@ export default function ITRWizard() {
             finalAmount,
             status: "SUCCESS",
             transactionId: razorpayResponse.razorpay_payment_id,
-            razorpayOrderId: razorpayResponse.razorpay_order_id,
+            // razorpayOrderId: razorpayResponse.razorpay_order_id,
           };
 
           await axios.post(`${BaseUrl}api/v1/payments/purchasePlan`, paymentData, {
@@ -2145,7 +2291,7 @@ export default function ITRWizard() {
 
       case 11:
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-y-auto">
+          <Card className="w-full mx-auto h-[400px] overflow-y-auto">
             <CardHeader className="text-center">
               <CardTitle className="text-blue-600 text-2xl">Payment Plans</CardTitle>
               <CardDescription>
@@ -2164,15 +2310,48 @@ export default function ITRWizard() {
                     className="flex items-center space-x-4 p-4 border rounded-lg hover:bg-gray-50"
                   >
                     <RadioGroupItem
-                      value={plan.planType.toLowerCase()}
-                      id={plan.planType.toLowerCase()}
+                      value={plan.planId}
+                      id={plan.planId}
                     />
                     <Label
-                      htmlFor={plan.planType.toLowerCase()}
-                      className="cursor-pointer flex-1"
+                      htmlFor={plan.planId}
+                      className="cursor-pointer flex-1 flex items-center relative"
                     >
                       <div>
-                        <div className="font-semibold">{plan.planType} Plan</div>
+                        <div className="font-semibold flex items-center gap-2">
+
+                          {plan.planType} Plan
+                          {plan.planType === "Premium" && (
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <span className="right-0 top-5 absolute text-gray-500 cursor-pointer f">
+                                    <Info className="w-4 h-4" />
+                                  </span>
+                                </TooltipTrigger>
+                                <TooltipContent className="max-w-xs p-3">
+                                  <div className="text-black font-bold mb-1">Premium Service</div>
+                                  <ul className="list-disc pl-5 text-xs text-white space-y-1">
+                                    <li><span className="font-semibold">CA Assisted Tax Filing Services</span></li>
+                                    <li>24-Business Hrs Tax Return Filing Guarantee*</li>
+                                    <li>Consultancy Charges @Rs. 199, Full waive off consultancy fees if you file with us.</li>
+                                    <li><span className="font-semibold">Free Assistance with Income Tax notices and related litigation and reply to department**</span></li>
+                                    <li><span className="font-semibold">Post-filing support for up to 3 years</span></li>
+                                    <li>No Extra Charges for refund Processing</li>
+                                    <li>Satisfaction Guarantee, otherwise full refund of fee within 30 days</li>
+                                  </ul>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          )}
+                          <div className="relative top-5 left-5">
+                            <p className="text-[#0284C7] ml-[20px]">
+                              {plan?.planName?.replace(/_/g, " + ")}
+                            </p>
+
+
+                          </div>
+                        </div>
                         <div className="text-sm text-gray-600">
                           <PriceWithDiscount originalPrice={plan.price} discountPercent={plan.discount || 0} />
                         </div>
@@ -2180,6 +2359,7 @@ export default function ITRWizard() {
                           Discount  {plan.discount}%
                         </div>
                       </div>
+
                     </Label>
                   </div>
                 ))}
@@ -2190,7 +2370,7 @@ export default function ITRWizard() {
                 >
                   <RadioGroupItem value="customize" id="customize" />
                   <div>
-                    <div className="font-semibold">Customize Plan</div>
+                    <div className="font-semibold">Customized Plan</div>
                     <div className="text-sm text-gray-600">Select specific services</div>
                   </div>
                 </Label>
@@ -2346,7 +2526,7 @@ export default function ITRWizard() {
                     <>
                       {itrPlans[formData.itrType]?.deductionNonResidency?.map((option, index) => (
                         <Label
-                          key={index}
+                          key={`${option}-${formData.customizeOptions.length}-${currentStep}`}
                           htmlFor={`customize-${index}`}
                           className="flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-gray-50"
                         >
@@ -2361,7 +2541,12 @@ export default function ITRWizard() {
                                 newOptions = formData.customizeOptions.filter((o) => o !== option);
                               }
                               updateFormData("customizeOptions", newOptions);
-                              updateFormData("totalPrice", calculateCustomizePrice(newOptions));
+
+                              // Calculate total price based on selected options
+                              const totalPrice = calculateCustomizePrice(newOptions);
+                              updateFormData("totalPrice", totalPrice);
+                              updateFormData("discount", 0); // Reset discount for customize plan
+                              updateFormData("planId", null); // Reset planId for customize plan
                             }}
                           />
                           <span className="flex-1">{option}</span>
@@ -2372,7 +2557,7 @@ export default function ITRWizard() {
                     <>
                       {itrPlans[formData.itrType]?.customize?.map((option, index) => (
                         <Label
-                          key={index}
+                          key={`${option}-${formData.customizeOptions.length}-${currentStep}`}
                           htmlFor={`customize-${index}`}
                           className="flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-gray-50"
                         >
@@ -2387,7 +2572,12 @@ export default function ITRWizard() {
                                 newOptions = formData.customizeOptions.filter((o) => o !== option);
                               }
                               updateFormData("customizeOptions", newOptions);
-                              updateFormData("totalPrice", calculateCustomizePrice(newOptions));
+
+                              // Calculate total price based on selected options
+                              const totalPrice = calculateCustomizePrice(newOptions);
+                              updateFormData("totalPrice", totalPrice);
+                              updateFormData("discount", 0); // Reset discount for customize plan
+                              updateFormData("planId", null); // Reset planId for customize plan
                             }}
                           />
                           <span className="flex-1">{option}</span>
@@ -2451,7 +2641,7 @@ export default function ITRWizard() {
                   type == "consultancy" && (
                     <>
                       <p>
-                        <strong>Total Payment:</strong>300
+                        <strong>Total Payment:</strong>{formData?.totalPrice.toFixed(2)}
                       </p>
                     </>
                   )
@@ -2609,7 +2799,7 @@ export default function ITRWizard() {
                         disabled={formData.walletBalance <= 0}
                       />
                       <Label htmlFor="use-wallet" className="text-sm">
-                        Use wallet balance (Available: ₹{formData.walletBalance.toFixed(2)})
+                        Use wallet balance (Available: ₹{(Number(formData.walletBalance) || 0).toFixed(2)})
                       </Label>
                     </div>
                   </div>
@@ -2977,7 +3167,7 @@ export default function ITRWizard() {
               </div>
 
               <div className="flex justify-between mt-6">
-                <Button variant="outline" onClick={handleBack}>
+                <Button variant="outline" onClick={handleBack} disabled>
                   <ChevronLeft className="mr-2 h-4 w-4" /> Back
                 </Button>
                 <Button
@@ -3339,7 +3529,7 @@ export default function ITRWizard() {
                         disabled={formData.walletBalance <= 0}
                       />
                       <Label htmlFor="use-wallet-23" className="text-sm">
-                        Use wallet balance (Available: ₹{formData.walletBalance.toFixed(2)})
+                        Use wallet balance (Available: ₹{(Number(formData.walletBalance) || 0).toFixed(2)})
                       </Label>
                     </div>
                   </div>

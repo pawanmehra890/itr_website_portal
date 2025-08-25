@@ -6,8 +6,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import axios from 'axios';
-import { BaseUrl } from '../interceptor/baseUrl';
-import { getStorageValue } from '../interceptor/local';
+import { BaseUrl } from '../interceptor/baseUrl.js';
+import { getStorageValue } from '../interceptor/local.js';
 
 export function ProcessCompleteCard({ formData, setStepHistory, setCurrentStep, setFormData, handleNext }) {
   const [csvData, setCsvData] = useState([]);
@@ -44,6 +44,32 @@ export function ProcessCompleteCard({ formData, setStepHistory, setCurrentStep, 
     };
 
     reader.readAsText(file);
+  };
+
+  const downloadTemplate = () => {
+    // CSV template content
+    const csvContent = `Date,Description,Amount,Type,Balance,Category,Reference
+2025-07-01,ATM Withdrawal,-500,Debit,1500,ATM Withdrawal,TXN12345
+2025-07-02,Salary Credit,2500,Credit,4000,Income,TXN12346
+2025-07-03,Online Shopping - Amazon,-750,Debit,3250,Shopping,TXN12347
+2025-07-04,Interest Credit,10.5,Credit,3260.5,Interest,TXN12348
+2025-07-05,Utility Bill Payment - Electricity,-1200,Debit,2060.5,Utilities,TXN12349`;
+
+    // Create a blob with the CSV content
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+    // Create a link element to trigger the download
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'bank_statement_template.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // Clean up the URL object
+    URL.revokeObjectURL(url);
   };
 
   const handleSubmitFile = () => {

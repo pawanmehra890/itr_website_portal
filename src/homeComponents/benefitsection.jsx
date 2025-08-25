@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { CheckCircle, Shield, Clock, Users, FileText, Calculator, CreditCard, Wallet, StampIcon, Quote, Link } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Link as RouterLink, useNavigate } from "react-router-dom"
-import { handleAuthenticatedNavigation } from "../interceptor/local"
+import { handleAuthenticatedNavigation } from "../interceptor/local.js"
 import { Element } from "react-scroll"
 
 export default function BenefitsSection() {

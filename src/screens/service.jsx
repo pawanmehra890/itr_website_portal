@@ -1,12 +1,13 @@
 import { motion } from "framer-motion"
-import { ArrowRight, CheckCircle, Clock, HelpCircle, Mail, MapPin, Phone, Shield, Users, FileText, Calculator, CreditCard, Wallet, StampIcon, Quote } from "lucide-react"
+import { ArrowRight, CheckCircle, Clock, HelpCircle, Mail, MapPin, Phone, Shield, Users, FileText, Calculator, CreditCard, Wallet, StampIcon, Quote, MessageCircle, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { Link as RouterLink, useNavigate } from "react-router-dom"
-import { getStorageValue, handleAuthenticatedNavigation } from "../interceptor/local"
-import { EnquiryForm } from "./enquiryform"
+import { getStorageValue, handleAuthenticatedNavigation } from "../interceptor/local.js"
+import { EnquiryForm } from "./enquiryform.jsx"
+import { useState, useEffect } from "react"
 
 // Simple Link component for demo
 const Link = ({ to, children, className }) => (
@@ -43,7 +44,7 @@ export default function Service() {
         <div className="px-4 md:px-6">
           <div className="flex flex-col items-center space-y-4 text-center">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
-              Your One-Stop Solution for Tax & Compliance Needs
+              Your One-Step Solution for Tax & Compliance Needs
             </h1>
             <p className="max-w-[700px] text-lg md:text-xl">
               We offer a range of professional services designed to simplify your financial journey, ensuring accuracy,
@@ -287,7 +288,7 @@ export default function Service() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="flex flex-col justify-center space-y-4">
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-blue-600">
-                Our Future Services
+                Our Upcoming Services
               </h2>
               <p className="max-w-[600px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                 We're constantly expanding our service offerings to better serve your needs. Here's what's coming soon.
@@ -336,85 +337,7 @@ export default function Service() {
       </section>
 
       {/* Core Values Section */}
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-50 to-blue-50">
-        <div className="px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-            <div className="text-sm text-purple-600 font-semibold uppercase tracking-wide">How We Work</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gray-900">Our Core Values</h2>
-            <p className="max-w-[800px] text-gray-600 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              They define how we operate, support our users, and build trust. These six values are embedded in every decision, product, and service we offer.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Customer First */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Heart className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Customer First, Always</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                ✅ We prioritize your needs at every step. Whether it's tax filing or expert advice, we're here to simplify your financial journey and deliver peace of mind.
-              </p>
-            </div>
-
-            {/* Accuracy */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Target className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Accuracy is Non-Negotiable</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                🔒 Precision drives our process. From form detection to final submission, every document and detail is reviewed with utmost care.
-              </p>
-            </div>
-
-            {/* Simplify Complex */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Lightbulb className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Simplify the Complex</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                🧠 We take the confusion out of tax and compliance. Clear steps, smart automation, and user-friendly tools make your tasks easy and understandable.
-              </p>
-            </div>
-
-            {/* People & Technology */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Users className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Powered by People & Technology</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                🤝 Our team of CAs, consultants, and tech experts work together to provide the perfect blend of human insight and digital speed.
-              </p>
-            </div>
-
-            {/* Reliable */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <MessageSquare className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Reliable. Responsive. Responsible.</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                🔄 We don't just offer services — we build relationships. Count on us for timely updates, expert help, and ongoing support.
-              </p>
-            </div>
-
-            {/* Trust & Transparency */}
-            <div className="flex flex-col items-center text-center space-y-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Lock className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Built on Trust and Transparency</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                🔐 Your data is safe with us. We operate with full transparency, secure systems, and a commitment to ethical practices.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Why Trust Us Section */}
       <section className="w-full py-12 md:py-24 lg:py-32">
@@ -539,6 +462,214 @@ export default function Service() {
 
       {/* Footer */}
 
+      {/* WATI Chatbot */}
+      <WATIChatbot />
+
     </div>
   )
+}
+
+// WATI Chatbot Component
+function WATIChatbot() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      type: 'bot',
+      text: 'Hello! 👋 I\'m your Tax Assistant. How can I help you today?',
+      timestamp: new Date()
+    }
+  ]);
+  const [inputMessage, setInputMessage] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+
+  const quickReplies = [
+    'ITR Filing',
+    'GST Filing',
+    'Document Requirements',
+    'Pricing',
+    'Contact Support'
+  ];
+
+  const handleQuickReply = (reply) => {
+    const userMessage = {
+      id: Date.now(),
+      type: 'user',
+      text: reply,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputMessage('');
+    setIsTyping(true);
+
+    // Simulate bot response
+    setTimeout(() => {
+      const botResponse = getBotResponse(reply);
+      const botMessage = {
+        id: Date.now() + 1,
+        type: 'bot',
+        text: botResponse,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, botMessage]);
+      setIsTyping(false);
+    }, 1000);
+  };
+
+  const getBotResponse = (query) => {
+    const responses = {
+      'ITR Filing': 'Our ITR filing service is quick and hassle-free! 📄\n\n✅ Smart form detection\n✅ Expert support\n✅ 24/7 assistance\n\nWould you like to know more about pricing or start filing?',
+      'GST Filing': 'GST filing made simple! 🏢\n\n✅ Monthly/Quarterly returns\n✅ Input tax credit optimization\n✅ Compliance monitoring\n\nWhat type of business do you have?',
+      'Document Requirements': 'Here are the common documents needed:\n\n📋 PAN Card\n📋 Aadhaar Card\n📋 Bank Statements\n📋 Form 16/16A\n📋 Investment Proofs\n\nNeed help with specific documents?',
+      'Pricing': 'Our pricing is transparent and competitive! 💰\n\n• Basic ITR: ₹999\n• Premium ITR: ₹1,499\n• Business ITR: ₹2,499\n• GST Filing: ₹1,999\n\nAll plans include expert support!',
+      'Contact Support': 'I\'ll connect you with our support team! 📞\n\n📱 WhatsApp: +91 7303166773\n📞 Phone: +91 8069069445\n📧 Email: Support@taxfileindia.in\n\nThey\'ll get back to you within 30 minutes!'
+    };
+
+    return responses[query] || 'I\'m here to help! Could you please rephrase your question or choose from the options below?';
+  };
+
+  const handleSendMessage = () => {
+    if (!inputMessage.trim()) return;
+
+    const userMessage = {
+      id: Date.now(),
+      type: 'user',
+      text: inputMessage,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputMessage('');
+    setIsTyping(true);
+
+    // Simulate bot response
+    setTimeout(() => {
+      const botMessage = {
+        id: Date.now() + 1,
+        type: 'bot',
+        text: 'Thank you for your message! I\'ll connect you with our expert team who will assist you shortly. You can also reach us directly at +91 7303166773 on WhatsApp.',
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, botMessage]);
+      setIsTyping(false);
+    }, 1500);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  return (
+    <>
+      {/* Chat Toggle Button */}
+      <motion.button
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        title="Chat with Tax Assistant"
+      >
+        {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+      </motion.button>
+
+      {/* Chat Window */}
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.8 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.8 }}
+          className="fixed bottom-24 right-6 z-40 w-80 h-96 bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col"
+        >
+          {/* Chat Header */}
+          <div className="bg-[#0F766E] text-white p-4 rounded-t-lg flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <MessageCircle className="h-4 w-4 text-[#0F766E]" />
+              </div>
+              <div>
+                <h3 className="font-semibold">Tax Assistant</h3>
+                <p className="text-xs opacity-90">Online • Ready to help</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Chat Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[80%] p-3 rounded-lg ${message.type === 'user'
+                    ? 'bg-[#0F766E] text-white'
+                    : 'bg-gray-100 text-gray-800'
+                    }`}
+                >
+                  <p className="text-sm whitespace-pre-line">{message.text}</p>
+                  <p className="text-xs opacity-70 mt-1">
+                    {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                </div>
+              </div>
+            ))}
+
+            {isTyping && (
+              <div className="flex justify-start">
+                <div className="bg-gray-100 text-gray-800 p-3 rounded-lg">
+                  <div className="flex space-x-1">
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Quick Replies */}
+          {messages.length === 1 && (
+            <div className="px-4 pb-2">
+              <div className="flex flex-wrap gap-2">
+                {quickReplies.map((reply, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickReply(reply)}
+                    className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors"
+                  >
+                    {reply}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Chat Input */}
+          <div className="p-4 border-t border-gray-200">
+            <div className="flex space-x-2">
+              <input
+                type="text"
+                value={inputMessage}
+                onChange={(e) => setInputMessage(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Type your message..."
+                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent"
+              />
+              <button
+                onClick={handleSendMessage}
+                disabled={!inputMessage.trim()}
+                className="px-4 py-2 bg-[#0F766E] text-white rounded-lg hover:bg-[#0B5A5A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </>
+  );
 }

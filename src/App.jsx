@@ -1,24 +1,24 @@
 // App.jsx
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import Home from './screens/Home';
-import Contact from './screens/Contact';
-import Gallery from './screens/Gallery';
-import Header from './homeComponents/navbar';
-import Footer from './homeComponents/foooter';
-import SignupForm from './authComponents/signUp';
-import SignIn from './authComponents/Signin';
-import AboutUsPage from './screens/aboutUs';
-import Service from './screens/service';
-import TaxFileDashboard from './sidebar/sidebar';
-import ITRWizard from './screens/itrFileStep';
-import DirectItr from './screens/directitr';
+import Home from './screens/Home.jsx';
+import Contact from './screens/Contact.jsx';
+import Gallery from './screens/Gallery.jsx';
+import Header from './homeComponents/navbar.jsx';
+import Footer from './homeComponents/foooter.jsx';
+import SignupForm from './authComponents/signUp.jsx';
+import SignIn from './authComponents/Signin.jsx';
+import AboutUsPage from './screens/aboutUs.jsx';
+import Service from './screens/service.jsx';
+import TaxFileDashboard from './sidebar/sidebar.jsx';
+import ITRWizard from './screens/itrFileStep.jsx';
+import DirectItr from './screens/directitr.jsx';
 import { useEffect, useState } from 'react';
-import ScrollToTop from './scrolltop';
-import SuccessPage from './successmessage';
-import { PrivacyPolicy, TermsAndConditions } from './screens/privacyPolicy';
-import ProtectedRoute from './protect';
-import ForgotPassword from './authComponents/ForgotPassword';
-import ResetPassword from './authComponents/ResetPassword';
+import ScrollToTop from './scrolltop.jsx';
+import SuccessPage from './successmessage.jsx';
+import { PrivacyPolicy, TermsAndConditions } from './screens/privacyPolicy.jsx';
+import ProtectedRoute from './protect.jsx';
+import ForgotPassword from './authComponents/ForgotPassword.jsx';
+import ResetPassword from './authComponents/ResetPassword.jsx';
 
 function AppContent() {
   const location = useLocation();

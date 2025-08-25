@@ -12,7 +12,7 @@ A reusable React hook for handling Razorpay payments across your application.
 - ✅ **TypeScript Ready**: Full TypeScript support
 - ✅ **Customizable**: Flexible configuration options
 
-## Installation
+## Installationp
 
 The hook is already included in your project at `src/hooks/useRazorpayPayment.js`.
 

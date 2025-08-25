@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useNavigate } from "react-router-dom"
 import { Link as ScrollLinks, Element, scroller } from 'react-scroll';
-import { handleAuthenticatedNavigation } from "../interceptor/local"
+import { handleAuthenticatedNavigation } from "../interceptor/local.js"
 
 
 const slides = [
@@ -335,11 +335,7 @@ export default function TaxSlider() {
       <div className="relative overflow-hidden rounded-2xl shadow md:h-[70vh]">
         {/* Slider Type Indicator */}
         <div className="absolute top-4 right-4 z-20 bg-white/80 px-3 py-1 rounded-full text-sm font-medium text-gray-700">
-          {sliderType === "horizontal"
-            ? "Horizontal Slide"
-            : sliderType === "vertical"
-              ? "Vertical Slide"
-              : "Fade & Scale"}
+
         </div>
 
         <AnimatePresence initial={false} custom={direction} mode="wait">
@@ -564,37 +560,8 @@ export default function TaxSlider() {
         </div>
 
         {/* Slider Type Selector */}
-        <div className="absolute bottom-4 right-4 flex space-x-2 z-10">
-          <motion.button
-            onClick={() => setSliderType("horizontal")}
-            className={`p-2 rounded-full ${sliderType === "horizontal" ? "bg-white" : "bg-white/50"}`}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Horizontal slider"
-          >
-            <motion.div className="w-6 h-1 bg-gray-800 rounded-full" />
-          </motion.button>
 
-          <motion.button
-            onClick={() => setSliderType("vertical")}
-            className={`p-2 rounded-full ${sliderType === "vertical" ? "bg-white" : "bg-white/50"}`}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Vertical slider"
-          >
-            <motion.div className="w-1 h-6 bg-gray-800 rounded-full" />
-          </motion.button>
 
-          <motion.button
-            onClick={() => setSliderType("fade")}
-            className={`p-2 rounded-full ${sliderType === "fade" ? "bg-white" : "bg-white/50"}`}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Fade slider"
-          >
-            <motion.div className="w-4 h-4 bg-gray-800 rounded-full" />
-          </motion.button>
-        </div>
       </div>
     </div>
   )

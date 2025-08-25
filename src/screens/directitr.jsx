@@ -10,18 +10,18 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ChevronLeft, ChevronRight, FileText, CheckCircle, Upload, Info, DeleteIcon, Loader2 } from "lucide-react"
 import { useParams } from "react-router-dom"
-import { ProcessCompleteCard } from "./excelFileupload"
+import { ProcessCompleteCard } from "./excelFileupload.jsx"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { BaseUrl } from "../interceptor/baseUrl"
-import { getStorageValue } from "../interceptor/local"
+import { BaseUrl } from "../interceptor/baseUrl.js"
+import { getStorageValue } from "../interceptor/local.js"
 import axios from "axios"
 import { toast } from "react-toastify"
-import { useRazorpayPayment } from "../hooks/useRazorpayPayment"
+import { useRazorpayPayment } from "../hooks/useRazorpayPayment.js"
 
 function PriceWithDiscount({ originalPrice, discountPercent }) {
   const discountedPrice = Math.round(originalPrice * (1 - discountPercent / 100));
@@ -68,6 +68,20 @@ export default function DirectItr() {
   })
   const id = getStorageValue('userId')
 
+  // Reset form on component mount
+  useEffect(() => {
+    resetForm();
+  }, []);
+
+  // Monitor customizeOptions changes
+  useEffect(() => {
+    console.log('Customize options changed:', formData.customizeOptions);
+  }, [formData.customizeOptions]);
+
+  // Monitor paymentPlan changes
+  useEffect(() => {
+    console.log('Payment plan changed:', formData.paymentPlan);
+  }, [formData.paymentPlan]);
 
   useEffect(() => {
     const getPlanByITR = async () => {
@@ -88,6 +102,8 @@ export default function DirectItr() {
         );
         setItrPlanData(response?.data?.data)
 
+        // Reset form data when ITR type changes
+        resetForm();
 
         console.log('User data:', response.data);
         // You can now set this data in state or context
@@ -181,7 +197,7 @@ export default function DirectItr() {
         );
 
         if (walletResponse.data?.success) {
-          toast.success(`Wallet debited: ₹${formData.walletAmount.toFixed(2)}`);
+          toast.success(`Wallet debited: ₹${(Number(formData.walletAmount) || 0).toFixed(2)}`);
         } else {
           toast.error("Failed to debit wallet. Please try again.");
           return;
@@ -208,6 +224,7 @@ export default function DirectItr() {
             status: "SUCCESS",
             paymentPlan: "MONTHLY",
             transactionId: razorpayResponse.razorpay_payment_id,
+            // orderId: razorpayResponse.razorpay_order_id, // Add order ID from Razorpay
           };
 
           const paymentRes = await axios.post(`${BaseUrl}api/v1/payments/purchasePlan`, paymentPayload
@@ -375,7 +392,7 @@ export default function DirectItr() {
   // ITR Type specific configurations
   var itrConfigurations = {
     "Salary_House Property_Other Source(ITR1)": {
-      name: "Salary+House Propert+Other Source(ITR1)",
+      name: "Salary+House Property+Other Source(ITR1)",
 
       description: "For individuals with income from salary, one house property, and other sources",
       plans: {
@@ -530,7 +547,10 @@ export default function DirectItr() {
     // "Smart Consulatancy": 199,
     // "Smart Consultancy": 199, // for ITR-2/3 deductionNonResidency
     // "Other Commitments": 101,
+    "NRI Customer": 1000,
+
     "Income from Salary": 299,
+
     "Income from Salary ": 299, // with trailing space for ITR-1
     "Income from House Property": 300,
     "Income from House Property ": 300, // with trailing space for ITR-1
@@ -552,17 +572,19 @@ export default function DirectItr() {
     "Agriculture Income": 0,
     "Deduction": 200,
     "Deductions": 200, // for ITR-3
-    "NRI Customer": 0, // for ITR-2/3 deductionNonResidency
+    // "NRI Customer": 0, // for ITR-2/3 deductionNonResidency
     "44AD/44AE/44ADA": 300,
     "Capital gains (up to 1.25L)": 300,
     "Other source income": 200,
   };
 
   const calculateCustomizePrice = (options) => {
-    return options.reduce(
+    const total = options.reduce(
       (total, option) => total + (customizeOptionsPrices[option] || 0),
       0
     );
+    console.log('Calculating customize price:', { options, total, prices: options.map(opt => customizeOptionsPrices[opt]) });
+    return total;
   };
 
 
@@ -652,6 +674,7 @@ export default function DirectItr() {
       customize: [
         // "Smart Consulatancy",
         // "Other Commitments",
+        "NRI Customer",
         "Director or Partner",
         "Unlisted equity Shares",
         "Income from Salary",
@@ -1173,9 +1196,41 @@ export default function DirectItr() {
   console.log(currentStep)
 
   const handleBack = () => {
-
+    resetForm()
     if (itrType) {
       return setCurrentStep(1)
+    }
+
+    // Reset form data when going back to step 1 (plan selection)
+    if (currentStep === 2) {
+      console.log('Going back from step 2, resetting all values');
+      // Reset everything including paymentPlan to empty string
+      setFormData(prev => ({
+        ...prev,
+        paymentPlan: "",
+        customizeOptions: [],
+        totalPrice: 0,
+        planId: "",
+        discount: "",
+        couponCode: "",
+        couponDiscount: 0,
+        isCouponApplied: false,
+        showCouponInput: false,
+        couponId: null,
+        useWallet: false,
+        walletAmount: 0,
+        showWalletInput: false,
+        selectedDocs: [], // Also reset selected documents
+        uploadedDocuments: {}, // Also reset uploaded documents
+      }));
+      console.log('Reset to step 1 - all values cleared including paymentPlan');
+
+      // Force a small delay to ensure state is updated before proceeding
+      setTimeout(() => {
+        setCurrentStep(prev => prev - 1);
+        handleScrollontop();
+      }, 100);
+      return; // Exit early to prevent immediate step change
     }
 
     setCurrentStep(prev => prev - 1)
@@ -1202,10 +1257,28 @@ export default function DirectItr() {
 
 
   const handlePlanSelect = (selectedPlan) => {
+    console.log('Plan selection changed to:', selectedPlan);
+
+    // Reset all fields when plan changes
+    updateFormData("couponCode", "");
+    updateFormData("couponDiscount", 0);
+    updateFormData("isCouponApplied", false);
+    updateFormData("couponId", null);
+    updateFormData("showCouponInput", false);
+
+    // Reset wallet fields
+    updateFormData("useWallet", false);
+    updateFormData("walletAmount", 0);
+    updateFormData("showWalletInput", false);
+
+    // Reset customize options when switching plans
+    updateFormData("customizeOptions", []);
+    console.log('Customize options reset to empty array');
+
     updateFormData("paymentPlan", selectedPlan)
     if (selectedPlan !== "customize") {
       const matchedPlan = planData.find(
-        (p) => p.planType.toLowerCase() === selectedPlan.toLowerCase()
+        (p) => p.planId === selectedPlan
       )
       console.log("Selected Plan:", selectedPlan)
       console.log("Matched Plan:", matchedPlan)
@@ -1308,9 +1381,11 @@ export default function DirectItr() {
   };
   const resetForm = () => {
     setFormData({
+      selectedDocs: [],
       paymentPlan: "",
       customizeOptions: [],
       totalPrice: 0,
+      planId: "",
       discount: "",
       couponCode: "",
       couponDiscount: 0,
@@ -1330,6 +1405,39 @@ export default function DirectItr() {
       uploadedDocuments: [],
     })
     setCurrentStep(1)
+  }
+
+  const resetToStep1 = () => {
+    console.log('Before reset - customizeOptions:', formData.customizeOptions);
+    setFormData(prev => ({
+      ...prev,
+      paymentPlan: "",
+      customizeOptions: [],
+      totalPrice: 0,
+      planId: "",
+      discount: "",
+      couponCode: "",
+      couponDiscount: 0,
+      isCouponApplied: false,
+      showCouponInput: false,
+      couponId: null,
+      useWallet: false,
+      walletAmount: 0,
+      showWalletInput: false,
+      selectedDocs: [], // Also reset selected documents
+    }));
+    console.log('Reset to step 1 - all values cleared');
+  }
+
+  const clearCustomizeStep = () => {
+    console.log('Clearing customize step completely');
+    setFormData(prev => ({
+      ...prev,
+      customizeOptions: [],
+      totalPrice: 0,
+      discount: 0,
+      planId: null,
+    }));
   }
 
   // Static coupon codes for testing (will be replaced with API)
@@ -1414,6 +1522,15 @@ export default function DirectItr() {
           discountAmount = result.data.discountValue;
         }
 
+        // Check if applying this coupon would make the final amount negative
+        const currentFinalAmount = calculateFinalAmount();
+        const newFinalAmount = currentFinalAmount - discountAmount;
+
+        if (newFinalAmount < 0) {
+          toast.error("Coupon not applicable: Final amount would be negative");
+          return;
+        }
+
         updateFormData("couponDiscount", discountAmount);
         updateFormData("isCouponApplied", true);
         updateFormData("couponId", result.data.couponId);
@@ -1459,7 +1576,7 @@ export default function DirectItr() {
       }
 
       updateFormData("walletAmount", walletAmount);
-      toast.success(`Wallet amount applied: ₹${walletAmount.toFixed(2)}`);
+      toast.success(`Wallet amount applied: ₹${(Number(walletAmount) || 0).toFixed(2)}`);
     } else {
       updateFormData("walletAmount", 0);
       toast.success("Wallet amount removed");
@@ -1482,20 +1599,22 @@ export default function DirectItr() {
   };
 
   const renderStep = () => {
+    console.log('Rendering step:', currentStep, 'Payment plan:', formData.paymentPlan, 'Customize options:', formData.customizeOptions);
     switch (currentStep) {
       case 1: // Plan Selection
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-y-auto">
+          <Card className="w-full max-w-2xl mx-auto h-[70vh] overflow-y-auto">
             <CardHeader className="text-center">
               <CardTitle className="text-blue-600 text-2xl">
                 {itrConfigurations[itrType].name}
               </CardTitle>
-              <CardDescription>
+              <CardDescription >
                 {itrConfigurations[itrType].description}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <RadioGroup
+                key={`plan-selection-${formData.paymentPlan}-${currentStep}-${JSON.stringify(formData.customizeOptions)}`}
                 value={formData.paymentPlan}
                 onValueChange={handlePlanSelect}
                 className="grid grid-cols-1 gap-4"
@@ -1508,23 +1627,59 @@ export default function DirectItr() {
                     className="flex items-center space-x-4 p-4 border rounded-lg hover:bg-gray-50"
                   >
                     <RadioGroupItem
-                      value={plan.planType.toLowerCase()}
-                      id={plan.planType.toLowerCase()}
+                      value={plan.planId}
+                      id={plan.planId}
                     />
                     <Label
-                      htmlFor={plan.planType.toLowerCase()}
-                      className="cursor-pointer flex-1"
+                      htmlFor={plan.planId}
+                      className="cursor-pointer flex-1 flex items-center relative"
                     >
                       <div>
-                        <div className="font-semibold">{plan.planType} Plan</div>
+                        <div className="font-semibold flex items-center gap-2">
+                          {plan.planType} Plan
+                          {plan.planType === "Premium" && (
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <span className="right-0 top-5 absolute text-gray-500 cursor-pointer f">
+                                    <Info className="w-4 h-4" />
+                                  </span>
+                                </TooltipTrigger>
+                                <TooltipContent className="max-w-xs p-3">
+                                  <div className="text-black font-bold mb-1">Premium Service</div>
+                                  <ul className="list-disc pl-5 text-xs text-white space-y-1">
+                                    <li><span className="font-semibold">CA Assisted Tax Filing Services</span></li>
+                                    <li>24-Business Hrs Tax Return Filing Guarantee*</li>
+                                    <li>Consultancy Charges @Rs. 199, Full waive off consultancy fees if you file with us.</li>
+                                    <li><span className="font-semibold">Free Assistance with Income Tax notices and related litigation and reply to department**</span></li>
+                                    <li><span className="font-semibold">Post-filing support for up to 3 years</span></li>
+                                    <li>No Extra Charges for refund Processing</li>
+                                    <li>Satisfaction Guarantee, otherwise full refund of fee within 30 days</li>
+                                  </ul>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          )}
+                          <div className="relative top-5 left-5">
+                            <p className="text-[#0284C7] ml-[20px]">
+                              {plan?.planName?.replace(/_/g, " + ")}
+                            </p>
+
+
+                          </div>
+                        </div>
                         <div className="text-sm text-gray-600">
                           <PriceWithDiscount originalPrice={plan.price} discountPercent={plan.discount || 0} />
                         </div>
+
                         <div className="text-sm text-gray-600">
                           Discount  {plan.discount}%
                         </div>
                       </div>
+
                     </Label>
+
+
                   </div>
                 ))}
 
@@ -1532,7 +1687,7 @@ export default function DirectItr() {
                   <RadioGroupItem value="customize" id="customize" />
                   <Label htmlFor="customize" className="cursor-pointer flex-1">
                     <div>
-                      <div className="font-semibold">Customize Plan</div>
+                      <div className="font-semibold">Customized Plan</div>
                       <div className="text-sm text-gray-600">
                         {/* Base price: ₹{itrConfigurations[itrType].plans.customize.basePrice} */}
                       </div>
@@ -1562,7 +1717,7 @@ export default function DirectItr() {
 
       case 2: // Customize Plan (if selected)
         return formData.paymentPlan === "customize" ? (
-          <Card className="w-full max-w-2xl mx-auto  h-[400px] overflow-auto ">
+          <Card className="w-full max-w-2xl mx-auto  h-[70vh] overflow-auto ">
             <CardHeader className="text-center">
               <CardTitle className="text-blue-600 text-2xl">Customize Your Plan</CardTitle>
               <CardDescription>Select the services you need</CardDescription>
@@ -1572,12 +1727,14 @@ export default function DirectItr() {
 
                 {itrPlans[itrType]?.customize?.map((option, index) => (
                   <Label
-                    key={index}
+                    key={`${option}-${formData.customizeOptions.length}-${currentStep}`}
                     htmlFor={`customize-${index}`}
                     className="flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-gray-50"
                   >
                     <Checkbox
                       id={`customize-${index}`}
+
+                      // Calculate total price based on selected options
                       checked={formData.customizeOptions.includes(option)}
                       onCheckedChange={(checked) => {
                         let newOptions;
@@ -1587,9 +1744,13 @@ export default function DirectItr() {
                           newOptions = formData.customizeOptions.filter((o) => o !== option);
                         }
                         updateFormData("customizeOptions", newOptions);
-                        updateFormData("totalPrice", calculateCustomizePrice(newOptions));
+                        const totalPrice = calculateCustomizePrice(newOptions);
+                        updateFormData("totalPrice", totalPrice);
+                        updateFormData("discount", 0); // Reset discount for customize plan
+                        updateFormData("planId", null); // Reset planId for customize plan
                       }}
                     />
+
                     <span className="flex-1">{option}</span>
                   </Label>
                 ))}
@@ -1599,10 +1760,10 @@ export default function DirectItr() {
               <div className="mt-[50px] p-4 rounded-lg">
                 <div className="flex justify-between items-center">
                   <span className="font-semibold">Total Price:</span>
-                  {
-                    console.log(formData)
-                  }
-                  <span className="text-xl font-bold text-green-600">₹{calculateFinalAmount().toFixed(2)}</span>
+                  <span className="text-xl font-bold text-green-600">₹{(Number(formData.totalPrice) || 0).toFixed(2)}</span>
+                </div>
+                <div className="text-sm text-gray-600 mt-1">
+                  {/* Selected options: {formData.customizeOptions.join(', ')} */}
                 </div>
               </div>
 
@@ -1624,55 +1785,22 @@ export default function DirectItr() {
 
       case 3: // Order Summary
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-auto">
+          <Card className="w-full max-w-2xl mx-auto h-[70vh] overflow-auto">
             <CardHeader className="text-center">
               <CardTitle className="text-blue-600 text-2xl">Order Summary</CardTitle>
               <CardDescription>
-                Review your {itrConfigurations[itrType].name} filing details
+                {/* Review your {itrConfigurations[itrType].name} filing details */}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-6">
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="font-semibold mb-3">Service Details</h3>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>ITR Type:</span>
-                      <span className="font-semibold">{itrConfigurations[itrType].name}</span>
-                    </div>
+              <div className="space-y-2">
 
-                    <div className="flex justify-between">
-                      <span>Plan:</span>
-                      <span className="font-semibold capitalize">
-                        {formData.paymentPlan === "customize" ? "Customized" : formData.paymentPlan}
-                      </span>
-                    </div>
 
-                    {formData.paymentPlan === "customize" && formData.customizeOptions.length > 0 && (
-                      <div>
-
-                        {/* <div className="font-medium mb-1">Included Services:</div> */}
-                        <ul className="space-y-1 pl-4">
-                          {formData.customizeOptions.map((option, i) => (
-                            <li key={i} className="text-sm flex justify-between">
-                              {
-                                console.log(option, 'option')
-                              }
-                              <span>{option}</span>
-                              <span className="font-semibold">(+₹{customizeOptionsPrices[option] || 0})</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="bg-gray-50 p-4 rounded-lg">
+                {/* <div className="bg-gray-50 p-4 rounded-lg">
                   <h3 className="font-semibold mb-3">Contact Information</h3>
                   <div className="space-y-2">
                     <p>
-                      <strong>Name:</strong> {userData?.firstName}
+                      <strong>Name:</strong> {userData?.fullName}
                     </p>
                     <p>
                       <strong>Email:</strong> {userData?.email}
@@ -1686,7 +1814,7 @@ export default function DirectItr() {
                       </p>
                     )}
                   </div>
-                </div>
+                </div> */}
 
                 {/* Coupon Code Section */}
                 <div className="bg-gray-50 p-4 rounded-lg">
@@ -1735,7 +1863,7 @@ export default function DirectItr() {
                               </p>
                               <p className="text-xs text-green-600">
                                 {formData.isCouponApplied ?
-                                  `${formData.couponDiscount > 0 ? '₹' + formData.couponDiscount.toFixed(2) : '0'} discount applied`
+                                  `${formData.couponDiscount > 0 ? '₹' + (Number(formData.couponDiscount) || 0).toFixed(2) : '0'} discount applied`
                                   : 'Coupon applied successfully'
                                 }
                               </p>
@@ -1756,7 +1884,7 @@ export default function DirectItr() {
                 </div>
 
                 {/* Wallet Section */}
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-gray-50 p-2 rounded-lg">
                   <h3 className="font-semibold mb-3">Use Wallet Balance</h3>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-2">
@@ -1767,7 +1895,7 @@ export default function DirectItr() {
                         disabled={formData.walletBalance <= 0}
                       />
                       <Label htmlFor="use-wallet" className="text-sm">
-                        Use wallet balance (Available: ₹{formData.walletBalance.toFixed(2)})
+                        Use wallet balance (Available: ₹{(Number(formData.walletBalance) || 0).toFixed(2)})
                       </Label>
                     </div>
                   </div>
@@ -1786,7 +1914,7 @@ export default function DirectItr() {
                             Wallet Amount Applied
                           </p>
                           <p className="text-xs text-green-600">
-                            ₹{formData.walletAmount.toFixed(2)} will be deducted from your wallet
+                            ₹{(Number(formData.walletAmount) || 0).toFixed(2)} will be deducted from your wallet
                           </p>
                         </div>
                         <Button
@@ -1807,29 +1935,29 @@ export default function DirectItr() {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span>Base Price:</span>
-                      <span>₹{formData.totalPrice.toFixed(2)}</span>
+                      <span>₹{(Number(formData.totalPrice) || 0).toFixed(2)}</span>
                     </div>
                     {formData.discount > 0 && (
                       <div className="flex justify-between text-green-600">
                         <span>Plan Discount:</span>
-                        <span>-₹{formData.discount.toFixed(2)}</span>
+                        <span>-₹{(Number(formData.discount) || 0).toFixed(2)}</span>
                       </div>
                     )}
                     {formData.couponDiscount > 0 && (
                       <div className="flex justify-between text-green-600">
                         <span>Coupon Discount:</span>
-                        <span>-₹{formData.couponDiscount.toFixed(2)}</span>
+                        <span>-₹{(Number(formData.couponDiscount) || 0).toFixed(2)}</span>
                       </div>
                     )}
                     {formData.walletAmount > 0 && (
                       <div className="flex justify-between text-green-600">
                         <span>Wallet Amount:</span>
-                        <span>-₹{formData.walletAmount.toFixed(2)}</span>
+                        <span>-₹{(Number(formData.walletAmount) || 0).toFixed(2)}</span>
                       </div>
                     )}
                     <div className="border-t pt-2 flex justify-between items-center">
                       <span className="font-bold text-lg">Final Amount:</span>
-                      <span className="text-2xl font-bold text-green-600">₹{calculateFinalAmount().toFixed(2)}</span>
+                      <span className="text-2xl font-bold text-green-600">₹{(Number(calculateFinalAmount()) || 0).toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
@@ -1849,7 +1977,7 @@ export default function DirectItr() {
 
       case 4: // Payment Success
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-auto">
+          <Card className="w-full max-w-2xl mx-auto h-[70vh] overflow-auto">
             <CardHeader className="text-center">
               <CardTitle className="text-green-600 text-2xl">Payment Successful!</CardTitle>
               <CardDescription>
@@ -1876,13 +2004,13 @@ export default function DirectItr() {
                       <strong>Service:</strong> {itrConfigurations[itrType]?.name}
                     </p>
                     <p className="text-sm">
-                      <strong>Amount Paid:</strong> ₹{calculateFinalAmount().toFixed(2)}
+                      <strong>Amount Paid:</strong> ₹{(Number(calculateFinalAmount()) || 0).toFixed(2)}
                     </p>
                     <p className="text-sm">
                       {
                         console.log(userData, 'userData')
                       }
-                      <strong>Customer:</strong> {userData?.firstName}
+                      <strong>Customer:</strong> {userData?.fullName}
                     </p>
                   </div>
                 </div>
@@ -1901,7 +2029,7 @@ export default function DirectItr() {
 
       case 5: // Document Upload
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-auto">
+          <Card className="w-full max-w-2xl mx-auto h-[70vh] overflow-auto">
             <CardHeader className="text-center">
               <CardTitle className="text-blue-600 text-2xl">Upload Documents</CardTitle>
               <CardDescription>
@@ -1915,8 +2043,6 @@ export default function DirectItr() {
 
                   <h3 className="font-semibold mb-2">Select Documents to Upload</h3>
                   <ul className="space-y-2">
-
-
                     {
                       documents[formData.itrType]?.categories
                         ?.filter(doc => !["Smart Consulatancy", "Other Commitments"].includes(doc))
@@ -2084,7 +2210,7 @@ export default function DirectItr() {
               </div>
 
               <div className="flex justify-between mt-6">
-                <Button variant="outline" onClick={handleBack}>
+                <Button variant="outline" onClick={handleBack} disabled>
                   <ChevronLeft className="mr-2 h-4 w-4" /> Back
                 </Button>
                 <Button
@@ -2104,7 +2230,7 @@ export default function DirectItr() {
 
       case 6: // Final Confirmation
         return (
-          <Card className="w-full max-w-2xl mx-auto h-[400px] overflow-auto">
+          <Card className="w-full max-w-2xl mx-auto h-[70vh] overflow-auto">
             {/* <CardHeader className="text-center">
               <CardDescription>
                 Your {itrConfigurations[itrType].name} filing is in progress
@@ -2153,15 +2279,13 @@ export default function DirectItr() {
   }
 
   return (
-    <div className="min-h-screen mt-[50px] bg-gradient-to-br from-blue-50 to-teal-50 py-8 px-4">
+    <div className="min-h-screen mt-[50px] bg-gradient-to-br from-blue-50 to-teal-50 pt-6 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-blue-600 mb-2">
-            {itrConfigurations[itrType].name} Filing
+        <div className="text-center ">
+          <h1 className="text-3xl font-bold text-blue-600 ">
+            {/* {itrConfigurations[itrType].name} Filing */}
           </h1>
-          <p className="text-gray-600">
-            Complete your Income Tax Return filing in simple steps
-          </p>
+
         </div>
 
         {/* Progress Stepper */}

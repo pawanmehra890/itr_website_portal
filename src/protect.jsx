@@ -1,6 +1,6 @@
 // components/ProtectedRoute.js
 import { Navigate } from "react-router-dom";
-import { getStorageValue } from "./interceptor/local";
+import { getStorageValue } from "./interceptor/local.js";
 
 const ProtectedRoute = ({ children }) => {
     const token = getStorageValue("accessToken");
