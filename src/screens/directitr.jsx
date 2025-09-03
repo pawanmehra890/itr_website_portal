@@ -1621,67 +1621,63 @@ export default function DirectItr() {
               >
 
 
-                {Array.isArray(planData) && planData?.map((plan) => (
-                  <div
-                    key={plan.planId}
-                    className="flex items-center space-x-4 p-4 border rounded-lg hover:bg-gray-50"
-                  >
-                    <RadioGroupItem
-                      value={plan.planId}
-                      id={plan.planId}
-                    />
-                    <Label
-                      htmlFor={plan.planId}
-                      className="cursor-pointer flex-1 flex items-center relative"
-                    >
-                      <div>
-                        <div className="font-semibold flex items-center gap-2">
-                          {plan.planType} Plan
-                          {plan.planType === "Premium" && (
-                            <TooltipProvider>
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <span className="right-0 top-5 absolute text-gray-500 cursor-pointer f">
-                                    <Info className="w-4 h-4" />
-                                  </span>
-                                </TooltipTrigger>
-                                <TooltipContent className="max-w-xs p-3">
-                                  <div className="text-black font-bold mb-1">Premium Service</div>
-                                  <ul className="list-disc pl-5 text-xs text-white space-y-1">
-                                    <li><span className="font-semibold">CA Assisted Tax Filing Services</span></li>
-                                    <li>24-Business Hrs Tax Return Filing Guarantee*</li>
-                                    <li>Consultancy Charges @Rs. 199, Full waive off consultancy fees if you file with us.</li>
-                                    <li><span className="font-semibold">Free Assistance with Income Tax notices and related litigation and reply to department**</span></li>
-                                    <li><span className="font-semibold">Post-filing support for up to 3 years</span></li>
-                                    <li>No Extra Charges for refund Processing</li>
-                                    <li>Satisfaction Guarantee, otherwise full refund of fee within 30 days</li>
-                                  </ul>
-                                </TooltipContent>
-                              </Tooltip>
-                            </TooltipProvider>
-                          )}
-                          <div className="relative top-5 left-5">
-                            <p className="text-[#0284C7] ml-[20px]">
-                              {plan?.planName?.replace(/_/g, " + ")}
-                            </p>
+                  {Array.isArray(planData) && planData?.map((plan) => (
+                      <div
+                          key={plan.planId}
+                          className="flex items-center space-x-4 p-4 border rounded-lg hover:bg-gray-50"
+                      >
+                          <RadioGroupItem value={plan.planId} id={plan.planId} />
+                          <Label
+                              htmlFor={plan.planId}
+                              className="cursor-pointer flex-1 flex items-center relative"
+                          >
+                              <div className="w-full">
+                                  <div className="font-semibold flex items-center gap-2 relative">
+                                      {plan.planType} Plan
+                                      {plan.planType === "Premium" && (
+                                          <TooltipProvider>
+                                              <Tooltip>
+                                                  <TooltipTrigger asChild>
+                  <span className="right-0 top-5 absolute text-gray-500 cursor-pointer">
+                    <Info className="w-4 h-4" />
+                  </span>
+                                                  </TooltipTrigger>
+                                                  <TooltipContent className="max-w-xs p-3">
+                                                      <div className="text-black font-bold mb-1">Premium Service</div>
+                                                      <ul className="list-disc pl-5 text-xs text-white space-y-1">
+                                                          <li><span className="font-semibold">CA Assisted Tax Filing Services</span></li>
+                                                          <li>24-Business Hrs Tax Return Filing Guarantee*</li>
+                                                          <li>Consultancy Charges @Rs. 199, Full waive off consultancy fees if you file with us.</li>
+                                                          <li><span className="font-semibold">Free Assistance with Income Tax notices and related litigation and reply to department**</span></li>
+                                                          <li><span className="font-semibold">Post-filing support for up to 3 years</span></li>
+                                                          <li>No Extra Charges for refund Processing</li>
+                                                          <li>Satisfaction Guarantee, otherwise full refund of fee within 30 days</li>
+                                                      </ul>
+                                                  </TooltipContent>
+                                              </Tooltip>
+                                          </TooltipProvider>
+                                      )}
+                                  </div>
 
+                                  {/* Plan name with padding so it never overlaps the info button */}
+                                  <p className="text-[#0284C7] mt-1 break-words pr-6">
+                                      {plan?.planName?.replace(/_/g, " + ")}
+                                  </p>
 
-                          </div>
-                        </div>
-                        <div className="text-sm text-gray-600">
-                          <PriceWithDiscount originalPrice={plan.price} discountPercent={plan.discount || 0} />
-                        </div>
+                                  <div className="text-sm text-gray-600">
+                                      <PriceWithDiscount
+                                          originalPrice={plan.price}
+                                          discountPercent={plan.discount || 0}
+                                      />
+                                  </div>
 
-                        <div className="text-sm text-gray-600">
-                          Discount  {plan.discount}%
-                        </div>
+                                  <div className="text-sm text-gray-600">
+                                      Discount {plan.discount}%
+                                  </div>
+                              </div>
+                          </Label>
                       </div>
-
-                    </Label>
-
-
-                  </div>
-                ))}
+                  ))}
 
                 <div className="flex items-center space-x-4 p-4 border rounded-lg hover:bg-gray-50">
                   <RadioGroupItem value="customize" id="customize" />
