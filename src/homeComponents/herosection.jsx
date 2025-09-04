@@ -19,7 +19,7 @@ const slides = [
       <div className="p-4 rounded-md space-y-3 text-gray-700">
         {[
           "Accurate comparison between Old & New Regimes",
-          "Thorough pre-filing consultation to avoid any errors",
+          "Through pre-filing consultation to avoid any errors",
           "No room for Income Tax notices – we flag and fix risks",
           // "Expert suggestions for better tax savings before filing",
           "Personalized support at every step"
