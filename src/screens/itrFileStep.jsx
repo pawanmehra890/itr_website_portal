@@ -88,7 +88,7 @@ export default function ITRWizard() {
           }
         );
 
-        const walletBalance = walletResponse?.data?.data || 0;
+        const walletBalance = parseFloat(walletResponse?.data?.data) || 0;
         updateFormData("walletBalance", walletBalance);
 
         console.log('User data:', response.data);
@@ -103,11 +103,13 @@ export default function ITRWizard() {
     getPlanByITR();
   }, []);
   function PriceWithDiscount({ originalPrice, discountPercent }) {
-    const discountedPrice = Math.round(originalPrice * (1 - discountPercent / 100));
+    const price = parseFloat(originalPrice);
+    const discount = parseFloat(discountPercent) || 0;
+    const discountedPrice = Math.round(price * (1 - discount / 100));
 
     return (
       <div>
-        <span className="line-through text-gray-400 mr-2">₹{originalPrice}</span>
+        <span className="line-through text-gray-400 mr-2">₹{price}</span>
         <span className="text-green-600 font-bold text-lg">₹{discountedPrice}</span>
       </div>
     );
@@ -957,17 +959,18 @@ export default function ITRWizard() {
         // If it's consultancy, automatically select the first plan (0th item) and set discount
         if (isConsultancy && response?.data?.data && response.data.data.length > 0) {
           const firstPlan = response.data.data[0]; // 0th item from the list
+          const price = parseFloat(firstPlan.price);
           updateFormData("paymentPlan", firstPlan.planId);
-          updateFormData("totalPrice", firstPlan.price);
+          updateFormData("totalPrice", price);
           updateFormData("planId", firstPlan.planId);
 
           // Calculate discount amount from percentage
-          const discountPercentage = firstPlan.discount || 0;
-          const discountAmount = (firstPlan.price * discountPercentage) / 100;
+          const discountPercentage = parseFloat(firstPlan.discount) || 0;
+          const discountAmount = (price * discountPercentage) / 100;
           updateFormData("discount", discountAmount);
 
           console.log("Auto-selected consultancy plan (0th item):", firstPlan);
-          console.log("Set totalPrice:", firstPlan.price);
+          console.log("Set totalPrice:", price);
           console.log("Set discount percentage:", discountPercentage);
           console.log("Calculated discount amount:", discountAmount);
         }
@@ -1022,8 +1025,8 @@ export default function ITRWizard() {
           const purchasePayload = {
             userId: Number(userId),
             planId: null, // if planId not relevant, send 0 or -1
-            amount: staticAmount,
-            finalAmount,
+            amount: parseFloat(staticAmount),
+            finalAmount: parseFloat(finalAmount),
             status: "SUCCESS",
             transactionId: razorpayResponse.razorpay_payment_id,
             // razorpayOrderId: razorpayResponse.razorpay_order_id,
@@ -1052,7 +1055,7 @@ export default function ITRWizard() {
             description: formData?.enquiryData?.description,
             status: "PENDING_FOR_STAFF_SELECTION",
             comment: formData?.enquiryData?.comment,
-            amount: staticAmount,
+            amount: parseFloat(staticAmount),
             userId: Number(userId),
             paymentId, // set here
             consultDate: formData?.enquiryData?.consultDate,
@@ -1127,12 +1130,13 @@ export default function ITRWizard() {
       )
       console.log(matchedPlan, 'matchedPlan')
       if (matchedPlan) {
-        updateFormData("totalPrice", matchedPlan.price)
+        const price = parseFloat(matchedPlan.price);
+        updateFormData("totalPrice", price)
         updateFormData("planId", matchedPlan.planId)
 
         // Calculate discount amount from percentage
-        const discountPercentage = matchedPlan.discount || 0;
-        const discountAmount = (matchedPlan.price * discountPercentage) / 100;
+        const discountPercentage = parseFloat(matchedPlan.discount) || 0;
+        const discountAmount = (price * discountPercentage) / 100;
         updateFormData("discount", discountAmount)
         console.log("Set discount percentage:", discountPercentage)
         console.log("Calculated discount amount:", discountAmount)
@@ -1192,7 +1196,7 @@ export default function ITRWizard() {
         "incomeTypes": incomeTypes,
         "planType": formData?.paymentPlan,
         "detectedITRForm": formData.itrType?.toUpperCase(),
-        "amount": formData?.totalPrice,
+        "amount": parseFloat(formData?.totalPrice) || 0,
         "comments": "Uploaded required documents",
         "staffId": null
       }
@@ -1422,7 +1426,7 @@ export default function ITRWizard() {
 
         if (result.data.discountType === 'PERCENTAGE') {
           // Calculate percentage discount
-          discountAmount = (formData.totalPrice * result.data.discountValue) / 100;
+          discountAmount = (parseFloat(formData.totalPrice) * result.data.discountValue) / 100;
         } else {
           // Fixed amount discount
           discountAmount = result.data.discountValue;
@@ -1472,13 +1476,14 @@ export default function ITRWizard() {
 
       // Calculate 10% of final amount
       const tenPercentOfFinal = finalAmount * 0.1;
+      const walletBalance = parseFloat(formData.walletBalance) || 0;
 
-      if (formData.walletBalance >= tenPercentOfFinal) {
+      if (walletBalance >= tenPercentOfFinal) {
         // If wallet balance is more than or equal to 10% of final amount, use 10% of final amount
         walletAmount = tenPercentOfFinal;
       } else {
         // If wallet balance is less than 10% of final amount, use entire wallet balance
-        walletAmount = formData.walletBalance;
+        walletAmount = walletBalance;
       }
 
       updateFormData("walletAmount", walletAmount);
@@ -1497,10 +1502,10 @@ export default function ITRWizard() {
   };
 
   const calculateFinalAmount = () => {
-    const basePrice = formData.totalPrice;
-    const planDiscount = formData.discount || 0;
-    const couponDiscount = formData.couponDiscount || 0;
-    const walletAmount = formData.walletAmount || 0;
+    const basePrice = parseFloat(formData.totalPrice) || 0;
+    const planDiscount = parseFloat(formData.discount) || 0;
+    const couponDiscount = parseFloat(formData.couponDiscount) || 0;
+    const walletAmount = parseFloat(formData.walletAmount) || 0;
     return basePrice - planDiscount - couponDiscount - walletAmount;
   };
 
@@ -1520,7 +1525,7 @@ export default function ITRWizard() {
       try {
         const walletDebitPayload = {
           userId: parseInt(userId),
-          amount: formData.walletAmount,
+          amount: parseFloat(formData.walletAmount),
           description: "ITR Filing payment deduction"
         };
 
@@ -1556,8 +1561,8 @@ export default function ITRWizard() {
             userId,
             planId: formData.planId,
             couponId: formData.isCouponApplied && formData.couponId ? formData.couponId : null,
-            couponDiscountAmount: formData?.couponDiscount || 0,
-            amount: formData.totalPrice,
+            couponDiscountAmount: parseFloat(formData?.couponDiscount) || 0,
+            amount: parseFloat(formData.totalPrice),
             finalAmount,
             status: "SUCCESS",
             transactionId: razorpayResponse.razorpay_payment_id,
@@ -2841,6 +2846,7 @@ export default function ITRWizard() {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span>Base Price:</span>
+                        {console.log(`Total Price: ${formData.totalPrice}`)}
                       <span>₹{formData.totalPrice.toFixed(2)}</span>
                     </div>
                     {formData.discount > 0 && (
